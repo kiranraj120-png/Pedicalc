@@ -4075,15 +4075,17 @@
         caution: 'POTENT VESICANT - Must be administered through a central line if possible. If peripheral, use large proximal vein with frequent monitoring.',
         notes: 'Standard prep: 4 mg in 50 mL (80 mcg/mL). 1 mL/h = 1.33 mcg/kg/min for 1 kg pt.'
       },
-      {
+        {
         name: 'Dexmedetomidine (Precedex) Infusion', category: 'infusion', categoryLabel: 'Sedative Infusion', isExpanded: false,
-        loadingDose: { dose: 0.5, unit: 'mcg/kg', note: 'Optional: 0.5-1 mcg/kg over 10-20 minutes' },
+        loadingDose: { dose: 0.5, unit: 'mcg/kg', note: 'Bolus: 0.5-1 mcg/kg over 10 mins' },
         infusionDoseRange: { min: 0.2, max: 1, unit: 'mcg/kg/hr' },
-        defaultDose: 0.2, currentDose: 0.2,
-        defaultDilutionAmount: 200, defaultDilutionUnit: 'mcg', defaultDilutionVol: 50,
-        currentDilutionAmount: 200, currentDilutionUnit: 'mcg', currentDilutionVol: 50,
+        defaultDose: 0.5, currentDose: 0.5,
+        defaultDilutionAmount: 100, defaultDilutionUnit: 'mcg', defaultDilutionVol: 50,
+        currentDilutionAmount: 100, currentDilutionUnit: 'mcg', currentDilutionVol: 50,
         caution: 'Causes bradycardia. Monitor hemodynamics closely. Withdrawal symptoms possible after prolonged use (>24 hours).',
-        notes: 'Standard prep: 200 mcg in 50 mL (4 mcg/mL). Does not cause significant respiratory depression.'
+        notes: 'Standard prep: 100 mcg in 50 mL (2 mcg/mL). Does not cause significant respiratory depression.',
+        specialHandling: 'dexmed',
+        bolusTime: 10
       },
       {
         name: 'Fentanyl Infusion', category: 'infusion', categoryLabel: 'Opioid Analgesic Infusion', isExpanded: false,
@@ -5617,7 +5619,33 @@
 
         let loadingDoseHtml = '';
         if (infusion.loadingDose && infusion.loadingDose.dose > 0) {
-          loadingDoseHtml = `<div class="infusion-detail-row"><div class="infusion-label">Loading Dose:</div><div class="infusion-value">${infusion.loadingDose.dose} ${infusion.loadingDose.unit}</div></div><div class="infusion-note">${infusion.loadingDose.note}</div>`;
+          if (infusion.specialHandling === 'dexmed' && weight > 0) {
+            const currentBolusDose = infusion.loadingDose.dose;
+            const bTime = infusion.bolusTime || 10;
+            const bolusDoseTotal = currentBolusDose * weight;
+            const bolusVol = bolusDoseTotal / concentrationInMcgOrUnits;
+            const bolusPumpRate = bolusVol * (60 / bTime);
+            
+            loadingDoseHtml = `
+              <div class="infusion-detail-row"><div class="infusion-label">Standard Bolus Range:</div><div class="infusion-value">0.5 - 1 mcg/kg</div></div>
+              <div class="edit-input-grid" style="margin: 10px 0; display: flex; gap: 8px;">
+                <div class="edit-input-field" style="flex: 1;">
+                  <label style="font-size:0.75em;">Bolus Dose (mcg/kg)</label>
+                  <input type="number" value="${currentBolusDose}" step="0.1" onchange="infusionDrugs[${index}].loadingDose.dose = parseFloat(this.value) || 0.5; calculateInfusions();" style="width:100%; padding:4px;">
+                </div>
+                <div class="edit-input-field" style="flex: 1;">
+                  <label style="font-size:0.75em;">Bolus Time (mins)</label>
+                  <input type="number" value="${bTime}" onchange="infusionDrugs[${index}].bolusTime = parseFloat(this.value) || 10; calculateInfusions();" style="width:100%; padding:4px;">
+                </div>
+              </div>
+              <div class="info-box ketorolac-specific" style="border-left-color: var(--infusion); margin-top:5px;">
+                <strong>Bolus Calculation:</strong><br>
+                Give <b>${bolusDoseTotal.toFixed(1)} mcg (${bolusVol.toFixed(1)} mL)</b> over ${bTime} mins.<br>
+                Run infusion pump at <b>${bolusPumpRate.toFixed(1)} mL/hr</b> for ${bTime} minutes.
+              </div>`;
+          } else {
+            loadingDoseHtml = `<div class="infusion-detail-row"><div class="infusion-label">Loading Dose:</div><div class="infusion-value">${infusion.loadingDose.dose} ${infusion.loadingDose.unit}</div></div><div class="infusion-note">${infusion.loadingDose.note}</div>`;
+          }
         }
 
         let vasoToggleHtml = '';

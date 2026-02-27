@@ -1,43 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6062360145892080"
-     crossorigin="anonymous"></script>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQG7VWLLQ9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-EQG7VWLLQ9');
-</script>
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6062360145892080"
+    crossorigin="anonymous"></script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQG7VWLLQ9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-EQG7VWLLQ9');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Pediatric MLAD &amp; Caudal Calculator</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="shared.css">
 
   <style>
     :root {
       /* Primary Accent: Calm, Professional Green */
-      --primary-accent: #059669; /* Emerald 600 */
-      --primary-accent-dark: #065f46; /* Emerald 800 */
-      --primary-accent-light: rgba(5, 150, 105, 0.1); /* Emerald 600 w/ 10% alpha */
+      --primary-accent: #059669;
+      /* Emerald 600 */
+      --primary-accent-dark: #065f46;
+      /* Emerald 800 */
+      --primary-accent-light: rgba(5, 150, 105, 0.1);
+      /* Emerald 600 w/ 10% alpha */
 
       /* Neutrals: Warm, "Classy" Stone Grays */
-      --bg-primary: #f5f5f4; /* Stone 100 (Warmer than Slate 50) */
-      --bg-secondary: #ffffff; /* White */
-      --bg-card: #ffffff; /* White */
+      --bg-primary: #f5f5f4;
+      /* Stone 100 (Warmer than Slate 50) */
+      --bg-secondary: #ffffff;
+      /* White */
+      --bg-card: #ffffff;
+      /* White */
 
-      --text-primary: #292524; /* Stone 800 (Softer than pure black) */
-      --text-secondary: #57534e; /* Stone 600 */
-      --text-tertiary: #78716c; /* Stone 500 */
+      --text-primary: #292524;
+      /* Stone 800 (Softer than pure black) */
+      --text-secondary: #57534e;
+      /* Stone 600 */
+      --text-tertiary: #78716c;
+      /* Stone 500 */
 
-      --border-color: #e7e5e4; /* Stone 200 */
+      --border-color: #e7e5e4;
+      /* Stone 200 */
 
       /* Standard Shadows (can remain the same) */
       --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
@@ -47,24 +60,38 @@
 
       /* Glass/Sticky Backgrounds */
       --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-border: rgba(231, 229, 228, 0.7); /* Stone 200 w/ alpha */
+      --glass-border: rgba(231, 229, 228, 0.7);
+      /* Stone 200 w/ alpha */
 
       /* --- Updated Drug Category Colors (More Cohesive) --- */
-      --induction: #0ea5e9; /* Sky 500 */
-      --muscle-relaxant: #f59e0b; /* Amber 500 */
-      --analgesic: #059669; /* Emerald 600 (Matches Primary) */
-      --adjunct: #8b5cf6; /* Violet 500 */
-      --reversal: #ef4444; /* Red 500 */
-      --emergency: #f97316; /* Orange 500 (High Alert) */
-      --steroid: #14b8a6; /* Teal 500 */
-      --antiemetic: #84cc16; /* Lime 500 */
-      --local-anesthetic: #f43f5e; /* Rose 500 */
-      --infusion: #06b6d4; /* Cyan 500 */
-      --antibiotic: #78716c; /* Stone 500 (Matches Tertiary Text) */
+      --induction: #0ea5e9;
+      /* Sky 500 */
+      --muscle-relaxant: #f59e0b;
+      /* Amber 500 */
+      --analgesic: #059669;
+      /* Emerald 600 (Matches Primary) */
+      --adjunct: #8b5cf6;
+      /* Violet 500 */
+      --reversal: #ef4444;
+      /* Red 500 */
+      --emergency: #f97316;
+      /* Orange 500 (High Alert) */
+      --steroid: #14b8a6;
+      /* Teal 500 */
+      --antiemetic: #84cc16;
+      /* Lime 500 */
+      --local-anesthetic: #f43f5e;
+      /* Rose 500 */
+      --infusion: #06b6d4;
+      /* Cyan 500 */
+      --antibiotic: #78716c;
+      /* Stone 500 (Matches Tertiary Text) */
 
       /* Semantic Alerts */
-      --caution-color: #f59e0b; /* Amber 500 */
-      --reset-color: #ef4444; /* Red 500 */
+      --caution-color: #f59e0b;
+      /* Amber 500 */
+      --reset-color: #ef4444;
+      /* Red 500 */
 
       --radius-card: 12px;
       --radius-input: 8px;
@@ -75,20 +102,30 @@
 
     body.dark-mode {
       /* Primary Accent: Lighter green for dark BG */
-      --primary-accent: #34d399; /* Emerald 400 */
-      --primary-accent-dark: #10b981; /* Emerald 500 */
-      --primary-accent-light: rgba(52, 211, 153, 0.1); /* Emerald 400 w/ 10% alpha */
+      --primary-accent: #34d399;
+      /* Emerald 400 */
+      --primary-accent-dark: #10b981;
+      /* Emerald 500 */
+      --primary-accent-light: rgba(52, 211, 153, 0.1);
+      /* Emerald 400 w/ 10% alpha */
 
       /* Neutrals: Warm, Dark Stone */
-      --bg-primary: #1c1917; /* Stone 900 */
-      --bg-secondary: #292524; /* Stone 800 (Card Color) */
-      --bg-card: #292524; /* Stone 800 */
+      --bg-primary: #1c1917;
+      /* Stone 900 */
+      --bg-secondary: #292524;
+      /* Stone 800 (Card Color) */
+      --bg-card: #292524;
+      /* Stone 800 */
 
-      --text-primary: #f5f5f4; /* Stone 100 */
-      --text-secondary: #a8a29e; /* Stone 400 */
-      --text-tertiary: #78716c; /* Stone 500 */
+      --text-primary: #f5f5f4;
+      /* Stone 100 */
+      --text-secondary: #a8a29e;
+      /* Stone 400 */
+      --text-tertiary: #78716c;
+      /* Stone 500 */
 
-      --border-color: #44403c; /* Stone 700 */
+      --border-color: #44403c;
+      /* Stone 700 */
 
       /* Shadows (darkened for dark mode) */
       --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
@@ -97,15 +134,20 @@
       --shadow-hover: var(--shadow-lg);
 
       /* Glass/Sticky Backgrounds */
-      --glass-bg: rgba(41, 37, 36, 0.85); /* Stone 800 w/ alpha */
-      --glass-border: rgba(68, 64, 60, 0.7); /* Stone 700 w/ alpha */
-      
+      --glass-bg: rgba(41, 37, 36, 0.85);
+      /* Stone 800 w/ alpha */
+      --glass-border: rgba(68, 64, 60, 0.7);
+      /* Stone 700 w/ alpha */
+
       /* Drug colors are the same, they pop nicely on this dark background */
 
       /* Semantic Alerts (Lighter for dark BG) */
-      --caution-color: #fcd34d; /* Amber 300 */
-      --reset-color: #f87171; /* Red 400 */
-      --emergency: #fbbf24; /* Amber 400 */
+      --caution-color: #fcd34d;
+      /* Amber 300 */
+      --reset-color: #f87171;
+      /* Red 400 */
+      --emergency: #fbbf24;
+      /* Amber 400 */
     }
 
     * {
@@ -116,11 +158,11 @@
     }
 
     html {
-        scroll-behavior: smooth;
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Manrope', sans-serif;
       background: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.7;
@@ -133,9 +175,11 @@
       overscroll-behavior: contain;
       text-rendering: optimizeLegibility;
     }
-    
-    h1, h2, h3 {
-      letter-spacing: -0.02em; 
+
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.02em;
     }
 
     .calculation-result,
@@ -151,9 +195,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    input, textarea, select {
+    input,
+    textarea,
+    select {
       user-select: text !important;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Manrope', sans-serif;
     }
 
     .container {
@@ -164,8 +210,15 @@
     }
 
     @keyframes containerFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     header {
@@ -201,8 +254,13 @@
     }
 
     @keyframes shimmer {
-        0% { transform: translate(-30%, -30%) rotate(30deg); }
-        100% { transform: translate(30%, 30%) rotate(30deg); }
+      0% {
+        transform: translate(-30%, -30%) rotate(30deg);
+      }
+
+      100% {
+        transform: translate(30%, 30%) rotate(30deg);
+      }
     }
 
     h1 {
@@ -214,10 +272,10 @@
     }
 
     .header-controls {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
     }
 
     .font-size-control {
@@ -245,8 +303,8 @@
     }
 
     .font-adjust-btn:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
     }
 
     #font-size-indicator {
@@ -265,7 +323,7 @@
       border: none;
       border-radius: 50px;
       padding: 8px 16px;
-      cursor: pointer; 
+      cursor: pointer;
       font-size: .75em;
       font-weight: 600;
       box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
@@ -283,9 +341,9 @@
     }
 
     .dark-mode-toggle:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
     }
 
     .dark-mode-toggle:active {
@@ -293,11 +351,11 @@
     }
 
     .dark-mode-toggle i {
-        transition: transform 0.4s var(--anim-bezier);
+      transition: transform 0.4s var(--anim-bezier);
     }
 
     body.dark-mode .dark-mode-toggle i {
-        transform: rotate(180deg);
+      transform: rotate(180deg);
     }
 
     .section {
@@ -332,23 +390,29 @@
     }
 
     .warning {
-      background: #fffbeb; /* Amber 50 */
-      border-left: 5px solid #f59e0b; /* Amber 500 */
+      background: #fffbeb;
+      /* Amber 50 */
+      border-left: 5px solid #f59e0b;
+      /* Amber 500 */
       padding: 12px;
       border-radius: 8px;
       font-size: 0.8em;
-      color: #b45309; /* Amber 700 */
+      color: #b45309;
+      /* Amber 700 */
       font-weight: 500;
       margin-bottom: 15px;
       box-shadow: var(--shadow);
     }
 
     body.dark-mode .warning {
-      background: #451a03; /* Amber 900 */
-      color: #fcd34d; /* Amber 300 */
-      border-left: 5px solid #f59e0b; /* Amber 500 */
+      background: #451a03;
+      /* Amber 900 */
+      color: #fcd34d;
+      /* Amber 300 */
+      border-left: 5px solid #f59e0b;
+      /* Amber 500 */
     }
-    
+
     .input-group {
       display: flex;
       flex-direction: column;
@@ -362,27 +426,31 @@
       font-weight: 600;
       display: block;
     }
-    
+
     #dosing-parameter-field {
-        background: var(--primary-accent-light);
-        padding: 10px;
-        border-radius: var(--radius-input);
-        border: 1px dashed var(--primary-accent);
+      background: var(--primary-accent-light);
+      padding: 10px;
+      border-radius: var(--radius-input);
+      border: 1px dashed var(--primary-accent);
     }
+
     #dosing-parameter-field label {
-        color: var(--primary-accent-dark);
-        font-weight: 700;
-        font-size: 0.85em;
+      color: var(--primary-accent-dark);
+      font-weight: 700;
+      font-size: 0.85em;
     }
+
     body.dark-mode #dosing-parameter-field {
-        border-color: var(--primary-accent);
+      border-color: var(--primary-accent);
     }
-     body.dark-mode #dosing-parameter-field label {
-        color: var(--primary-accent);
-     }
+
+    body.dark-mode #dosing-parameter-field label {
+      color: var(--primary-accent);
+    }
 
 
-    .input-field input, .input-field select {
+    .input-field input,
+    .input-field select {
       width: 100%;
       padding: 10px 12px;
       border: 2px solid var(--border-color);
@@ -393,27 +461,29 @@
       transition: border-color .3s var(--anim-bezier), box-shadow .3s var(--anim-bezier);
       appearance: none;
     }
-    
+
     /* NEW: Height for input to match button */
     .input-field input {
-        height: 40px; 
+      height: 40px;
     }
 
-    .input-field input:focus, .input-field select:focus {
+    .input-field input:focus,
+    .input-field select:focus {
       outline: none;
       border-color: var(--primary-accent);
       box-shadow: 0 0 0 3px var(--primary-accent-light);
     }
-    
+
     .input-field select {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2378716c' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-        background-position: right 0.5rem center;
-        background-repeat: no-repeat;
-        background-size: 1.5em 1.5em;
-        padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2378716c' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.5rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+      padding-right: 2.5rem;
     }
+
     body.dark-mode .input-field select {
-         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a8a29e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a8a29e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
     }
 
 
@@ -445,21 +515,27 @@
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
         gap: 15px;
       }
+
       /* Custom grid for this page */
       .mlad-grid {
         grid-template-columns: 2fr 1fr;
       }
-       @media (max-width: 900px) {
+
+      @media (max-width: 900px) {
         .mlad-grid {
-          grid-template-columns: 1fr; /* Stack on smaller screens */
+          grid-template-columns: 1fr;
+          /* Stack on smaller screens */
         }
       }
+
       .container {
         padding: 20px 15px;
       }
+
       h1 {
         font-size: 2em;
       }
+
       .section h2 {
         font-size: 1.5em;
       }
@@ -491,12 +567,12 @@
     }
 
     .calculator-title::before {
-      content: none; 
+      content: none;
     }
-    
+
     .calculator-title i {
-        color: var(--infusion);
-        margin-right: 8px;
+      color: var(--infusion);
+      margin-right: 8px;
     }
 
     /* Results */
@@ -509,7 +585,7 @@
       /* Add transition for when halo is removed */
       transition: border-color 0.3s var(--anim-bezier), box-shadow 0.3s var(--anim-bezier);
     }
-    
+
     .result-value {
       font-weight: 800;
       font-size: 1.4em;
@@ -519,9 +595,9 @@
       line-height: 1.2;
       transition: color 0.3s var(--anim-bezier);
     }
-    
+
     body.dark-mode .result-value {
-        color: var(--infusion);
+      color: var(--infusion);
     }
 
     .result-label {
@@ -540,25 +616,35 @@
       /* Add transition for when note changes */
       transition: all 0.3s var(--anim-bezier);
     }
-    
+
     /* --- Toxic Dose Warning Styles --- */
     @keyframes pulseRed {
-      0% { box-shadow: 0 0 5px 2px rgba(239, 68, 68, 0.4); } /* Red 500 */
-      50% { box-shadow: 0 0 15px 8px rgba(239, 68, 68, 0.7); }
-      100% { box-shadow: 0 0 5px 2px rgba(239, 68, 68, 0.4); }
+      0% {
+        box-shadow: 0 0 5px 2px rgba(239, 68, 68, 0.4);
+      }
+
+      /* Red 500 */
+      50% {
+        box-shadow: 0 0 15px 8px rgba(239, 68, 68, 0.7);
+      }
+
+      100% {
+        box-shadow: 0 0 5px 2px rgba(239, 68, 68, 0.4);
+      }
     }
 
     .toxic-dose-warning {
       animation: pulseRed 1.5s infinite ease-in-out;
       border: 1px solid var(--reset-color) !important;
     }
-    
+
     .toxic-dose-warning .result-value {
       color: var(--reset-color) !important;
     }
-    
+
     body.dark-mode .toxic-dose-warning .result-value {
-        color: #f87171 !important; /* Red 400 */
+      color: #f87171 !important;
+      /* Red 400 */
     }
 
     .toxic-note {
@@ -570,108 +656,121 @@
       border-radius: var(--radius-input);
       font-style: normal !important;
     }
-    
+
     body.dark-mode .toxic-note {
-        color: #f87171 !important; /* Red 400 */
-        background: rgba(239, 68, 68, 0.2);
+      color: #f87171 !important;
+      /* Red 400 */
+      background: rgba(239, 68, 68, 0.2);
     }
+
     /* --- End of New Styles --- */
 
     /* --- NEW: Reset Button Style --- */
     .reset-btn {
-        background: var(--border-color);
-        color: var(--text-secondary);
-        border: none;
-        border-radius: var(--radius-input);
-        padding: 0 12px;
-        font-size: 0.9em;
-        cursor: pointer;
-        height: 40px; /* Match input height */
-        flex-shrink: 0;
-        transition: all 0.3s var(--anim-bezier);
+      background: var(--border-color);
+      color: var(--text-secondary);
+      border: none;
+      border-radius: var(--radius-input);
+      padding: 0 12px;
+      font-size: 0.9em;
+      cursor: pointer;
+      height: 40px;
+      /* Match input height */
+      flex-shrink: 0;
+      transition: all 0.3s var(--anim-bezier);
     }
+
     .reset-btn:hover {
-        background: var(--text-tertiary);
-        color: var(--bg-primary);
+      background: var(--text-tertiary);
+      color: var(--bg-primary);
     }
+
     body.dark-mode .reset-btn {
-        background: var(--border-color);
-        color: var(--text-secondary);
+      background: var(--border-color);
+      color: var(--text-secondary);
     }
+
     body.dark-mode .reset-btn:hover {
-        background: var(--text-tertiary);
-        color: var(--bg-primary);
+      background: var(--text-tertiary);
+      color: var(--bg-primary);
     }
+
     /* --- End of Reset Button Style --- */
 
-    
+
     .reference-card-title {
-        font-size: 1.1em;
-        font-weight: 700;
-        color: var(--text-primary);
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      font-size: 1.1em;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    
+
     .reference-card-title i {
-        color: var(--infusion);
+      color: var(--infusion);
     }
 
     .reference-list {
-        font-size: 0.85em;
-        color: var(--text-secondary);
-        line-height: 1.8;
+      font-size: 0.85em;
+      color: var(--text-secondary);
+      line-height: 1.8;
     }
-    
+
     .reference-list p {
-        margin-bottom: 10px;
+      margin-bottom: 10px;
     }
+
     .reference-list p:last-child {
-        margin-bottom: 0;
+      margin-bottom: 0;
     }
 
     .reference-list div {
-        margin-bottom: 8px;
-        padding: 5px 0;
-        border-bottom: 1px dotted var(--border-color);
+      margin-bottom: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dotted var(--border-color);
     }
-    
+
     .reference-list div:last-child {
-        border-bottom: none;
-        margin-bottom: 0;
+      border-bottom: none;
+      margin-bottom: 0;
     }
-    
+
     .reference-list strong {
-        color: var(--text-primary);
-        font-weight: 600;
+      color: var(--text-primary);
+      font-weight: 600;
     }
-    
+
     .reference-list a {
-        color: var(--primary-accent);
-        text-decoration: none;
-        font-weight: 500;
-        word-break: break-all;
+      color: var(--primary-accent);
+      text-decoration: none;
+      font-weight: 500;
+      word-break: break-all;
     }
+
     .reference-list a:hover {
-        text-decoration: underline;
-        color: var(--primary-accent-dark);
+      text-decoration: underline;
+      color: var(--primary-accent-dark);
     }
+
     body.dark-mode .reference-list a:hover {
-        color: var(--primary-accent);
+      color: var(--primary-accent);
     }
+
     .reference-list ul {
-        list-style-type: none;
-        padding-left: 0;
+      list-style-type: none;
+      padding-left: 0;
     }
+
     .reference-list li {
-        padding: 8px 0;
-        border-bottom: 1px dotted var(--border-color);
-        line-height: 1.6;
+      padding: 8px 0;
+      border-bottom: 1px dotted var(--border-color);
+      line-height: 1.6;
     }
+
     .reference-list li:last-child {
-        border-bottom: none;
+      border-bottom: none;
     }
 
     footer {
@@ -688,45 +787,55 @@
       text-decoration: none;
       font-weight: 600;
     }
-    
+
     footer a:hover {
-        text-decoration: underline;
+      text-decoration: underline;
     }
-    
+
     @media (max-width: 480px) {
-        .input-field input, .input-field select {
-            padding: 8px 10px;
-            font-size: 16px; /* Prevent iOS zoom */
-        }
-        input[type="number"] {
-            font-size: 16px !important; /* Prevent iOS zoom */
-        }
-        
-        header::before {
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%);
-            animation-duration: 2.5s;
-        }
-        .header-controls {
-            flex-wrap: wrap; 
-            justify-content: flex-end;
-            flex-grow: 1; 
-            gap: 8px;
-        }
-        .font-size-control {
-            padding: 2px;
-        }
-        .font-adjust-btn {
-            padding: 4px 6px;
-            font-size: 0.9em;
-        }
-        .dark-mode-toggle {
-            padding: 6px 12px;
-            font-size: 0.7em;
-            min-width: 100px;
-        }
-        h1 {
-            font-size: 1.2em;
-        }
+
+      .input-field input,
+      .input-field select {
+        padding: 8px 10px;
+        font-size: 16px;
+        /* Prevent iOS zoom */
+      }
+
+      input[type="number"] {
+        font-size: 16px !important;
+        /* Prevent iOS zoom */
+      }
+
+      header::before {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%);
+        animation-duration: 2.5s;
+      }
+
+      .header-controls {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        flex-grow: 1;
+        gap: 8px;
+      }
+
+      .font-size-control {
+        padding: 2px;
+      }
+
+      .font-adjust-btn {
+        padding: 4px 6px;
+        font-size: 0.9em;
+      }
+
+      .dark-mode-toggle {
+        padding: 6px 12px;
+        font-size: 0.7em;
+        min-width: 100px;
+      }
+
+      h1 {
+        font-size: 1.2em;
+      }
     }
   </style>
 </head>
@@ -736,34 +845,39 @@
     <header>
       <h1><i class="fas fa-baby"></i> Pediatric MLAD &amp; Caudal Calculator</h1>
       <div class="header-controls">
-          <div class="font-size-control">
-              <button class="font-adjust-btn" onclick="adjustFontSize(-1)" aria-label="Decrease font size">
-                  <i class="fas fa-search-minus"></i>
-              </button>
-              <span id="font-size-indicator">100%</span>
-              <button class="font-adjust-btn" onclick="adjustFontSize(1)" aria-label="Increase font size">
-                  <i class="fas fa-search-plus"></i>
-              </button>
-          </div>
-          <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
-              <i class="fas fa-moon"></i> <span>Dark Mode</span>
+        <div class="font-size-control">
+          <button class="font-adjust-btn" onclick="adjustFontSize(-1)" aria-label="Decrease font size">
+            <i class="fas fa-search-minus"></i>
           </button>
+          <span id="font-size-indicator">100%</span>
+          <button class="font-adjust-btn" onclick="adjustFontSize(1)" aria-label="Increase font size">
+            <i class="fas fa-search-plus"></i>
+          </button>
+        </div>
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+          <i class="fas fa-moon"></i> <span>Dark Mode</span>
+        </button>
       </div>
     </header>
 
     <div class="warning">
-      <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This calculator is for educational and reference purposes only, based on common pediatric anesthesia guidelines. **MLAD (Minimum Local Anesthetic Dose)** is a concept, not an absolute. Always verify calculations, use professional clinical judgment, and dose based on patient-specific factors.
+      <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This calculator is for educational and
+      reference purposes only, based on common pediatric anesthesia guidelines. **MLAD (Minimum Local Anesthetic Dose)**
+      is a concept, not an absolute. Always verify calculations, use professional clinical judgment, and dose based on
+      patient-specific factors.
     </div>
 
     <section class="section">
       <h2><i class="fas fa-calculator"></i> Caudal Block (Armitage Formula)</h2>
       <div class="calculator-grid mlad-grid">
         <div class="calculator-card" style="border-left-color: var(--primary-accent);">
-          <div class="calculator-title"><i class="fas fa-keyboard" style="color: var(--primary-accent);"></i> Inputs</div>
+          <div class="calculator-title"><i class="fas fa-keyboard" style="color: var(--primary-accent);"></i> Inputs
+          </div>
           <div class="input-group">
             <div class="input-field">
               <label for="armitage-weight">Patient Weight (kg)</label>
-              <input type="number" id="armitage-weight" placeholder="Enter weight e.g., 7.5" step="0.1" min="0" oninput="calculateArmitage()">
+              <input type="number" id="armitage-weight" placeholder="Enter weight e.g., 7.5" step="0.1" min="0"
+                oninput="calculateArmitage()">
             </div>
             <div class="input-field">
               <label for="armitage-level">Target Level (Armitage Formula)</label>
@@ -783,15 +897,15 @@
             </div>
           </div>
         </div>
-        
+
         <div class="calculator-card" style="border-left-color: var(--bg-primary);">
-            <div class="calculation-result" id="armitage-results">
-              <div class="result-label">Total Volume Required</div>
-              <div class="result-value" id="armitage-volume-ml" style="color: var(--primary-accent);">-- mL</div>
-              <div class="result-label">Total Dose Required</div>
-              <div class="result-value" id="armitage-dose-mg" style="color: var(--primary-accent);">-- mg</div>
-              <div class="result-note" id="armitage-note">Enter weight</div>
-            </div>
+          <div class="calculation-result" id="armitage-results">
+            <div class="result-label">Total Volume Required</div>
+            <div class="result-value" id="armitage-volume-ml" style="color: var(--primary-accent);">-- mL</div>
+            <div class="result-label">Total Dose Required</div>
+            <div class="result-value" id="armitage-dose-mg" style="color: var(--primary-accent);">-- mg</div>
+            <div class="result-note" id="armitage-note">Enter weight</div>
+          </div>
         </div>
       </div>
     </section>
@@ -799,18 +913,20 @@
     <section class="section">
       <h2><i class="fas fa-calculator"></i> MLAD Calculator</h2>
       <div class="info-box">
-        <strong>Guide:</strong> This calculator is for other blocks (PNB, Spinal) or for customized caudal dosing. The key dosing parameter (e.g., mL/kg or mg/kg) will appear for you to adjust.
+        <strong>Guide:</strong> This calculator is for other blocks (PNB, Spinal) or for customized caudal dosing. The
+        key dosing parameter (e.g., mL/kg or mg/kg) will appear for you to adjust.
       </div>
-      
+
       <div class="calculator-grid mlad-grid">
         <div class="calculator-card" style="border-left-color: var(--infusion);">
           <div class="calculator-title"><i class="fas fa-keyboard" style="color: var(--infusion);"></i> Inputs</div>
           <div class="input-group">
             <div class="input-field">
               <label for="child-weight">Patient Weight (kg)</label>
-              <input type="number" id="child-weight" placeholder="Enter weight e.g., 7.5" step="0.1" min="0" oninput="calculateMLAD()">
+              <input type="number" id="child-weight" placeholder="Enter weight e.g., 7.5" step="0.1" min="0"
+                oninput="calculateMLAD()">
             </div>
-            
+
             <div class="input-field">
               <label for="procedure-type">Procedure / Block Type</label>
               <select id="procedure-type" onchange="updateDosingParameter()">
@@ -819,7 +935,7 @@
                 <option value="spinal">Spinal (Infant)</option>
               </select>
             </div>
-            
+
             <div class="input-field">
               <label for="drug-type">Drug</label>
               <select id="drug-type" onchange="updateDosingParameter()">
@@ -828,41 +944,42 @@
                 <option value="lidocaine">Lidocaine</option>
               </select>
             </div>
-            
+
             <div class="input-field" id="dosing-parameter-field">
               <label id="dosing-param-label" for="dosing-param-value">Dosing Parameter</label>
               <div style="display: flex; gap: 8px; align-items: center;">
-                  <input type="number" id="dosing-param-value" step="0.01" min="0" oninput="calculateMLAD()" style="flex: 1;">
-                  <button id="reset-param-btn" class="reset-btn" aria-label="Reset to default">
-                      <i class="fas fa-undo"></i>
-                  </button>
+                <input type="number" id="dosing-param-value" step="0.01" min="0" oninput="calculateMLAD()"
+                  style="flex: 1;">
+                <button id="reset-param-btn" class="reset-btn" aria-label="Reset to default">
+                  <i class="fas fa-undo"></i>
+                </button>
               </div>
             </div>
-            
+
             <div class="input-field">
               <label for="concentration-perc">Drug Concentration (%)</label>
               <select id="concentration-perc" onchange="calculateMLAD()">
-                </select>
+              </select>
             </div>
           </div>
         </div>
 
         <div class="calculator-card" style="border-left-color: var(--bg-primary);">
-            <div class="calculation-result" id="mlad-results">
-              <div class="result-label" id="mlad-dose-label">Total Dose Required</div>
-              <div class="result-value" id="mlad-dose-mg" style="color: var(--infusion);">-- mg</div>
-              <div class="result-label" id="mlad-volume-label">Total Volume Required</div>
-              <div class="result-value" id="mlad-volume-ml" style="color: var(--infusion);">-- mL</div>
-              <div class="result-note" id="mlad-note">Enter weight</div>
-            </div>
-            
-            <div class="calculation-result" id="max-dose-results" style="margin-top: 15px;">
-              <div class="result-label" style="font-weight: 700;">Max Safe Dose (Reference)</div>
-              <div class="result-value" id="max-dose-mg" style="color: var(--caution-color);">-- mg</div>
-              <div class="result-label">Max Safe Volume (at this conc.)</div>
-              <div class="result-value" id="max-dose-volume-ml" style="color: var(--caution-color);">-- mL</div>
-              <div class="result-note" id="max-dose-note"></div>
-            </div>
+          <div class="calculation-result" id="mlad-results">
+            <div class="result-label" id="mlad-dose-label">Total Dose Required</div>
+            <div class="result-value" id="mlad-dose-mg" style="color: var(--infusion);">-- mg</div>
+            <div class="result-label" id="mlad-volume-label">Total Volume Required</div>
+            <div class="result-value" id="mlad-volume-ml" style="color: var(--infusion);">-- mL</div>
+            <div class="result-note" id="mlad-note">Enter weight</div>
+          </div>
+
+          <div class="calculation-result" id="max-dose-results" style="margin-top: 15px;">
+            <div class="result-label" style="font-weight: 700;">Max Safe Dose (Reference)</div>
+            <div class="result-value" id="max-dose-mg" style="color: var(--caution-color);">-- mg</div>
+            <div class="result-label">Max Safe Volume (at this conc.)</div>
+            <div class="result-value" id="max-dose-volume-ml" style="color: var(--caution-color);">-- mL</div>
+            <div class="result-note" id="max-dose-note"></div>
+          </div>
         </div>
 
       </div>
@@ -872,20 +989,26 @@
       <h2><i class="fas fa-info-circle"></i> A Note on Dosing Strategies</h2>
       <div class="calculator-card" style="border-left-color: var(--primary-accent);">
         <div class="reference-list" style="font-size: 0.85em; color: var(--text-secondary); line-height: 1.8;">
-          <p><strong>MLAD</strong> stands for <strong>Minimum Local Anesthetic Dose</strong>. This app uses two different dosing strategies, which is why the inputs change.</p>
-          
+          <p><strong>MLAD</strong> stands for <strong>Minimum Local Anesthetic Dose</strong>. This app uses two
+            different dosing strategies, which is why the inputs change.</p>
+
           <p><strong>1. Volume-Based Dosing (e.g., Caudal Blocks):</strong>
             <br>
-            For caudal blocks, the primary goal is to achieve a physical "spread" of anesthetic to a specific sensory level. The <strong>Minimum Effective Volume (mL/kg)</strong> is the key parameter. The Armitage formula (0.5, 1.0, 1.25 mL/kg) is the classic example.
+            For caudal blocks, the primary goal is to achieve a physical "spread" of anesthetic to a specific sensory
+            level. The <strong>Minimum Effective Volume (mL/kg)</strong> is the key parameter. The Armitage formula
+            (0.5, 1.0, 1.25 mL/kg) is the classic example.
             <br>
-            <em>&raquo; The calculator asks you to input this **Volume (mL/kg)**. It then calculates the total dose (mg) and total volume (mL) required.</em>
+            <em>&raquo; The calculator asks you to input this **Volume (mL/kg)**. It then calculates the total dose (mg)
+              and total volume (mL) required.</em>
           </p>
-          
+
           <p style="margin-bottom: 0;"><strong>2. Dose-Based Dosing (e.g., PNBs, Spinal):</strong>
             <br>
-            For peripheral nerve blocks or spinal anesthesia, the primary goal is to deliver a specific <strong>Minimum Effective Dose (mg/kg)</strong> to the nerve or CSF.
+            For peripheral nerve blocks or spinal anesthesia, the primary goal is to deliver a specific <strong>Minimum
+              Effective Dose (mg/kg)</strong> to the nerve or CSF.
             <br>
-            <em>&raquo; The calculator asks you to input this **Dose (mg/kg)**. It then calculates the total dose (mg) and the total volume (mL) needed to deliver that dose.</em>
+            <em>&raquo; The calculator asks you to input this **Dose (mg/kg)**. It then calculates the total dose (mg)
+              and the total volume (mL) needed to deliver that dose.</em>
           </p>
         </div>
       </div>
@@ -895,25 +1018,28 @@
       <h2><i class="fas fa-book-medical"></i> Drug Reference Ranges (Pediatric)</h2>
       <div class="calculator-grid">
         <div class="calculator-card" style="border-left-color: var(--local-anesthetic);">
-          <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i> Ropivacaine (Max: 3 mg/kg)</div>
+          <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i>
+            Ropivacaine (Max: 3 mg/kg)</div>
           <div class="reference-list">
             <div><strong>Caudal (Volume):</strong> 0.5 - 1.25 mL/kg (of 0.2%)</div>
             <div><strong>PNB (Dose):</strong> ~0.56 mg/kg</div>
             <div><strong>Spinal (Dose):</strong> ~0.8 mg/kg (Infants)</div>
           </div>
         </div>
-        
+
         <div class="calculator-card" style="border-left-color: var(--local-anesthetic);">
-          <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i> Bupivacaine (Max: 2.5 mg/kg)</div>
+          <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i>
+            Bupivacaine (Max: 2.5 mg/kg)</div>
           <div class="reference-list">
             <div><strong>Caudal (Volume):</strong> 0.5 - 1.25 mL/kg (of 0.125%)</div>
             <div><strong>PNB (Dose):</strong> ~0.5 mg/kg</div>
             <div><strong>Spinal (Dose):</strong> 0.8 - 1.0 mg/kg (Infants)</div>
           </div>
         </div>
-        
+
         <div class="calculator-card" style="border-left-color: var(--local-anesthetic);">
-          <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i> Lidocaine (Max: 5 mg/kg)</div>
+          <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i>
+            Lidocaine (Max: 5 mg/kg)</div>
           <div class="reference-list">
             <div><strong>Max Dose w/ Epi:</strong> 7 mg/kg</div>
             <div><strong>Caudal (Volume):</strong> 0.5 - 1.25 mL/kg (of 1%)</div>
@@ -931,23 +1057,28 @@
           <ul>
             <li>
               <strong>StatPearls (NCBI): Pediatric Regional Anesthesia</strong><br>
-              <a href="https://www.ncbi.nlm.nih.gov/books/NBK572106/" target="_blank">https://www.ncbi.nlm.nih.gov/books/NBK572106/</a>
+              <a href="https://www.ncbi.nlm.nih.gov/books/NBK572106/"
+                target="_blank">https://www.ncbi.nlm.nih.gov/books/NBK572106/</a>
             </li>
             <li>
               <strong>StatPearls (NCBI): Local Anesthetics in Children</strong><br>
-              <a href="https://www.ncbi.nlm.nih.gov/books/NBK572090/" target="_blank">https://www.ncbi.nlm.nih.gov/books/NBK572090/</a>
+              <a href="https://www.ncbi.nlm.nih.gov/books/NBK572090/"
+                target="_blank">https://www.ncbi.nlm.nih.gov/books/NBK572090/</a>
             </li>
             <li>
               <strong>PMC (PubMed): A Practical Guideline for Daily Clinical Practice</strong><br>
-              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/" target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/</a>
+              <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/"
+                target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/</a>
             </li>
             <li>
               <strong>NYSORA: Pediatric Regional Anesthesia Review</strong><br>
-              <a href="https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/" target="_blank">https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/</a>
+              <a href="https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/"
+                target="_blank">https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/</a>
             </li>
-             <li>
+            <li>
               <strong>ASRA: Guidelines & Articles</strong><br>
-              <a href="httpsa://asra.com/guidelines-articles/guidelines" target="_blank">https://asra.com/guidelines-articles/guidelines</a>
+              <a href="httpsa://asra.com/guidelines-articles/guidelines"
+                target="_blank">https://asra.com/guidelines-articles/guidelines</a>
             </li>
           </ul>
         </div>
@@ -962,80 +1093,80 @@
   <script>
     // --- Drug & Dose Database ---
     const drugData = {
-        ropivacaine: {
-            maxDose_mg_kg: 3.0,
-            concentrations: [0.1, 0.2, 0.5, 0.75],
-            mlad: {
-                caudal_sacral:    { type: 'volume', val: 0.5, unit: 'mL/kg' },
-                pnb:              { type: 'dose', val: 0.56, unit: 'mg/kg' },
-                spinal:           { type: 'dose', val: 0.8, unit: 'mg/kg' }
-            }
-        },
-        bupivacaine: {
-            maxDose_mg_kg: 2.5,
-            concentrations: [0.0625, 0.125, 0.25, 0.5],
-            mlad: {
-                caudal_sacral:    { type: 'volume', val: 0.5, unit: 'mL/kg' },
-                pnb:              { type: 'dose', val: 0.5, unit: 'mg/kg' },
-                spinal:           { type: 'dose', val: 1.0, unit: 'mg/kg' }
-            }
-        },
-        lidocaine: {
-            maxDose_mg_kg: 5.0, // Plain. Use 7.0 with epinephrine.
-            concentrations: [0.5, 1.0, 1.5, 2.0],
-            mlad: {
-                caudal_sacral:    { type: 'volume', val: 0.5, unit: 'mL/kg' },
-                pnb:              { type: 'dose', val: 1.5, unit: 'mg/kg' },
-                spinal:           { type: 'dose', val: 1.5, unit: 'mg/kg' }
-            }
+      ropivacaine: {
+        maxDose_mg_kg: 3.0,
+        concentrations: [0.1, 0.2, 0.5, 0.75],
+        mlad: {
+          caudal_sacral: { type: 'volume', val: 0.5, unit: 'mL/kg' },
+          pnb: { type: 'dose', val: 0.56, unit: 'mg/kg' },
+          spinal: { type: 'dose', val: 0.8, unit: 'mg/kg' }
         }
+      },
+      bupivacaine: {
+        maxDose_mg_kg: 2.5,
+        concentrations: [0.0625, 0.125, 0.25, 0.5],
+        mlad: {
+          caudal_sacral: { type: 'volume', val: 0.5, unit: 'mL/kg' },
+          pnb: { type: 'dose', val: 0.5, unit: 'mg/kg' },
+          spinal: { type: 'dose', val: 1.0, unit: 'mg/kg' }
+        }
+      },
+      lidocaine: {
+        maxDose_mg_kg: 5.0, // Plain. Use 7.0 with epinephrine.
+        concentrations: [0.5, 1.0, 1.5, 2.0],
+        mlad: {
+          caudal_sacral: { type: 'volume', val: 0.5, unit: 'mL/kg' },
+          pnb: { type: 'dose', val: 1.5, unit: 'mg/kg' },
+          spinal: { type: 'dose', val: 1.5, unit: 'mg/kg' }
+        }
+      }
     };
-    
+
     // --- Armitage Calculator Function ---
     function calculateArmitage() {
-        const weight = parseFloat(document.getElementById('armitage-weight').value);
-        const volume_ml_kg = parseFloat(document.getElementById('armitage-level').value);
-        
-        // MODIFIED: Parse drug and concentration from value
-        const concValue = document.getElementById('armitage-conc').value; // e.g., "bupivacaine-0.125"
-        const [drugName, concPerc] = concValue.split('-'); // ["bupivacaine", "0.125"]
-        const concMgMl = parseFloat(concPerc) * 10;
-        
-        const volEl = document.getElementById('armitage-volume-ml');
-        const doseEl = document.getElementById('armitage-dose-mg');
-        const noteEl = document.getElementById('armitage-note');
-        const resultBox = document.getElementById('armitage-results');
+      const weight = parseFloat(document.getElementById('armitage-weight').value);
+      const volume_ml_kg = parseFloat(document.getElementById('armitage-level').value);
 
-        if (!weight || weight <= 0) {
-            volEl.textContent = '-- mL';
-            doseEl.textContent = '-- mg';
-            noteEl.textContent = 'Enter weight';
-            resultBox.classList.remove('toxic-dose-warning');
-            noteEl.classList.remove('toxic-note');
-            return;
-        }
-        
-        const total_ml = weight * volume_ml_kg;
-        const total_mg = total_ml * concMgMl;
-        
-        // --- Toxicity Check ---
-        const drugInfo = drugData[drugName];
-        const max_mg_kg = drugInfo.maxDose_mg_kg;
-        const max_mg = max_mg_kg * weight;
-        
-        if (total_mg > max_mg) {
-            resultBox.classList.add('toxic-dose-warning');
-            noteEl.classList.add('toxic-note');
-            noteEl.textContent = `WARNING! Dose exceeds max safe ${max_mg.toFixed(1)} mg!`;
-        } else {
-            resultBox.classList.remove('toxic-dose-warning');
-            noteEl.classList.remove('toxic-note');
-            noteEl.textContent = `Based on ${volume_ml_kg} mL/kg. Max: ${max_mg.toFixed(1)} mg.`;
-        }
-        // --- End of Toxicity Check ---
-        
-        volEl.textContent = `${total_ml.toFixed(2)} mL`;
-        doseEl.textContent = `${total_mg.toFixed(2)} mg`;
+      // MODIFIED: Parse drug and concentration from value
+      const concValue = document.getElementById('armitage-conc').value; // e.g., "bupivacaine-0.125"
+      const [drugName, concPerc] = concValue.split('-'); // ["bupivacaine", "0.125"]
+      const concMgMl = parseFloat(concPerc) * 10;
+
+      const volEl = document.getElementById('armitage-volume-ml');
+      const doseEl = document.getElementById('armitage-dose-mg');
+      const noteEl = document.getElementById('armitage-note');
+      const resultBox = document.getElementById('armitage-results');
+
+      if (!weight || weight <= 0) {
+        volEl.textContent = '-- mL';
+        doseEl.textContent = '-- mg';
+        noteEl.textContent = 'Enter weight';
+        resultBox.classList.remove('toxic-dose-warning');
+        noteEl.classList.remove('toxic-note');
+        return;
+      }
+
+      const total_ml = weight * volume_ml_kg;
+      const total_mg = total_ml * concMgMl;
+
+      // --- Toxicity Check ---
+      const drugInfo = drugData[drugName];
+      const max_mg_kg = drugInfo.maxDose_mg_kg;
+      const max_mg = max_mg_kg * weight;
+
+      if (total_mg > max_mg) {
+        resultBox.classList.add('toxic-dose-warning');
+        noteEl.classList.add('toxic-note');
+        noteEl.textContent = `WARNING! Dose exceeds max safe ${max_mg.toFixed(1)} mg!`;
+      } else {
+        resultBox.classList.remove('toxic-dose-warning');
+        noteEl.classList.remove('toxic-note');
+        noteEl.textContent = `Based on ${volume_ml_kg} mL/kg. Max: ${max_mg.toFixed(1)} mg.`;
+      }
+      // --- End of Toxicity Check ---
+
+      volEl.textContent = `${total_ml.toFixed(2)} mL`;
+      doseEl.textContent = `${total_mg.toFixed(2)} mg`;
     }
 
     // --- MLAD Calculator Function (Advanced) ---
@@ -1050,7 +1181,7 @@
       const mladMlEl = document.getElementById('mlad-volume-ml');
       const mladNoteEl = document.getElementById('mlad-note');
       const mladResultBox = document.getElementById('mlad-results'); // Get result box
-      
+
       const maxMgEl = document.getElementById('max-dose-mg');
       const maxMlEl = document.getElementById('max-dose-volume-ml');
       const maxNoteEl = document.getElementById('max-dose-note');
@@ -1103,102 +1234,102 @@
       max_ml = max_mg / concMgMl;
       max_note_text = `Based on ${drugInfo.maxDose_mg_kg} mg/kg (plain).`;
       if (drug === 'lidocaine') max_note_text = `Based on 5 mg/kg (Plain) or 7 mg/kg (w/ Epi).`;
-      
+
       max_formula_html = `
         <div style="margin-top: 10px; border-top: 1px dotted var(--border-color); padding-top: 10px;">
           <div><strong>Max Dose (Plain):</strong> ${drugInfo.maxDose_mg_kg} mg/kg &times; ${weight} kg = <strong>${max_mg.toFixed(2)} mg</strong></div>
           <div><strong>Max Volume (Plain):</strong> ${max_mg.toFixed(2)} mg &divide; ${concMgMl} mg/mL = <strong>${max_ml.toFixed(2)} mL</strong></div>
         </div>
       `;
-      
+
       // 3. Update UI
       mladMgEl.textContent = `${total_mg.toFixed(2)} mg`;
       mladMlEl.textContent = `${total_ml.toFixed(2)} mL`;
-      
+
       maxMgEl.textContent = `${max_mg.toFixed(2)} mg`;
       maxMlEl.textContent = `${max_ml.toFixed(2)} mL`;
       maxNoteEl.textContent = max_note_text;
 
       formulaEl.innerHTML = mlad_formula_html + max_formula_html;
-      
+
       // --- FIXED: Added Toxicity Check to this function ---
       if (total_mg > max_mg) {
-          mladResultBox.classList.add('toxic-dose-warning');
-          mladNoteEl.classList.add('toxic-note');
-          mladNoteEl.textContent = `WARNING! Dose exceeds max safe ${max_mg.toFixed(1)} mg!`;
+        mladResultBox.classList.add('toxic-dose-warning');
+        mladNoteEl.classList.add('toxic-note');
+        mladNoteEl.textContent = `WARNING! Dose exceeds max safe ${max_mg.toFixed(1)} mg!`;
       } else {
-          mladResultBox.classList.remove('toxic-dose-warning');
-          mladNoteEl.classList.remove('toxic-note');
-          mladNoteEl.textContent = mlad_note_text; // Set back to normal note
+        mladResultBox.classList.remove('toxic-dose-warning');
+        mladNoteEl.classList.remove('toxic-note');
+        mladNoteEl.textContent = mlad_note_text; // Set back to normal note
       }
       // --- End of Toxicity Check ---
     }
 
     // --- Helper to update dynamic dosing parameter ---
     function updateDosingParameter() {
-        const procedure = document.getElementById('procedure-type').value;
-        const drug = document.getElementById('drug-type').value;
-        const drugInfo = drugData[drug];
-        const mladInfo = drugInfo.mlad[procedure];
-        
-        const paramLabel = document.getElementById('dosing-param-label');
-        const paramInput = document.getElementById('dosing-param-value');
+      const procedure = document.getElementById('procedure-type').value;
+      const drug = document.getElementById('drug-type').value;
+      const drugInfo = drugData[drug];
+      const mladInfo = drugInfo.mlad[procedure];
 
-        if (mladInfo.type === 'volume') {
-            paramLabel.textContent = `Minimum Effective Volume (mL/kg)`;
-            paramInput.value = mladInfo.val;
-            paramInput.step = 0.1;
-        } else { // type === 'dose'
-            paramLabel.textContent = `Minimum Effective Dose (mg/kg)`;
-            paramInput.value = mladInfo.val;
-            paramInput.step = 0.01;
-        }
-        
-        updateConcentrations(); // Chain update to concentrations
+      const paramLabel = document.getElementById('dosing-param-label');
+      const paramInput = document.getElementById('dosing-param-value');
+
+      if (mladInfo.type === 'volume') {
+        paramLabel.textContent = `Minimum Effective Volume (mL/kg)`;
+        paramInput.value = mladInfo.val;
+        paramInput.step = 0.1;
+      } else { // type === 'dose'
+        paramLabel.textContent = `Minimum Effective Dose (mg/kg)`;
+        paramInput.value = mladInfo.val;
+        paramInput.step = 0.01;
+      }
+
+      updateConcentrations(); // Chain update to concentrations
     }
 
 
     // --- Helper to update concentration dropdown ---
     function updateConcentrations() {
-        const drug = document.getElementById('drug-type').value;
-        const procedure = document.getElementById('procedure-type').value;
-        const drugInfo = drugData[drug];
-        const select = document.getElementById('concentration-perc');
-        const oldSelection = select.value;
-        select.innerHTML = ''; // Clear old options
-        
-        let hasOldSelection = false;
-        
-        drugInfo.concentrations.forEach(conc => {
-            const option = document.createElement('option');
-            option.value = conc;
-            option.textContent = `${conc}% (${conc * 10} mg/mL)`;
-            
-            if (conc == oldSelection) {
-                option.selected = true;
-                hasOldSelection = true;
-            }
-            
-            select.appendChild(option);
-        });
-        
-        // Auto-select common concentrations if the old one isn't present
-        if (!hasOldSelection) {
-             if ( (procedure.includes('caudal') && drug === 'ropivacaine' && select.querySelector('[value="0.2"]')) ) {
-                select.value = 0.2;
-             } else if ( (procedure.includes('caudal') && drug === 'bupivacaine' && select.querySelector('[value="0.125"]')) ) {
-                 select.value = 0.125;
-             } else if ( (procedure.includes('caudal') && drug === 'lidocaine' && select.querySelector('[value="1.0"]')) ) {
-                 select.value = 1.0;
-             } else if ( (procedure === 'spinal' && drug === 'bupivacaine' && select.querySelector('[value="0.5"]')) ) {
-                 select.value = 0.5;
-             } else if ( (procedure === 'pnb' && drug === 'ropivacaine' && select.querySelector('[value="0.2"]')) ) {
-                 select.value = 0.2;
-             }
+      const drug = document.getElementById('drug-type').value;
+      const procedure = document.getElementById('procedure-type').value;
+      const drugInfo = drugData[drug];
+      const select = document.getElementById('concentration-perc');
+      const oldSelection = select.value;
+      select.innerHTML = ''; // Clear old options
+
+      let hasOldSelection = false;
+
+      drugInfo.concentrations.forEach(conc => {
+        const option = document.createElement('option');
+        option.value = conc;
+        option.textContent = `${conc}% (${conc * 10} mg/mL)`;
+
+        if (conc == oldSelection) {
+          option.selected = true;
+          hasOldSelection = true;
         }
-        
-        // After updating, recalculate
-        calculateMLAD();
+
+        select.appendChild(option);
+      });
+
+      // Auto-select common concentrations if the old one isn't present
+      if (!hasOldSelection) {
+        if ((procedure.includes('caudal') && drug === 'ropivacaine' && select.querySelector('[value="0.2"]'))) {
+          select.value = 0.2;
+        } else if ((procedure.includes('caudal') && drug === 'bupivacaine' && select.querySelector('[value="0.125"]'))) {
+          select.value = 0.125;
+        } else if ((procedure.includes('caudal') && drug === 'lidocaine' && select.querySelector('[value="1.0"]'))) {
+          select.value = 1.0;
+        } else if ((procedure === 'spinal' && drug === 'bupivacaine' && select.querySelector('[value="0.5"]'))) {
+          select.value = 0.5;
+        } else if ((procedure === 'pnb' && drug === 'ropivacaine' && select.querySelector('[value="0.2"]'))) {
+          select.value = 0.2;
+        }
+      }
+
+      // After updating, recalculate
+      calculateMLAD();
     }
 
 
@@ -1230,22 +1361,22 @@
       localStorage.setItem('darkMode', isDark);
       updateDarkModeButton();
     }
-    
+
     function updateDarkModeButton() {
       const isDark = document.body.classList.contains('dark-mode');
       const icon = document.querySelector('.dark-mode-toggle i');
       const text = document.querySelector('.dark-mode-toggle span');
-      if (isDark) { 
-          icon.className = 'fas fa-sun'; 
-          text.textContent = 'Light Mode'; 
-      } else { 
-          icon.className = 'fas fa-moon'; 
-          text.textContent = 'Dark Mode'; 
+      if (isDark) {
+        icon.className = 'fas fa-sun';
+        text.textContent = 'Light Mode';
+      } else {
+        icon.className = 'fas fa-moon';
+        text.textContent = 'Dark Mode';
       }
     }
-    
+
     // --- Initialization ---
-    window.onload = function() {
+    window.onload = function () {
       // Dark mode logic
       const savedDarkMode = localStorage.getItem('darkMode') === 'true';
       if (savedDarkMode) {
@@ -1271,16 +1402,17 @@
       document.getElementById('concentration-perc').addEventListener('change', calculateMLAD);
       // NEW: Event listener for reset button
       document.getElementById('reset-param-btn').addEventListener('click', updateDosingParameter);
-      
+
       updateDosingParameter(); // Populate dropdowns and dynamic input on load
-      
+
       // Armitage Calculator logic
       document.getElementById('armitage-weight').addEventListener('input', calculateArmitage);
       document.getElementById('armitage-level').addEventListener('change', calculateArmitage);
       document.getElementById('armitage-conc').addEventListener('change', calculateArmitage);
-      
+
       calculateArmitage(); // Run once
     };
   </script>
 </body>
+
 </html>

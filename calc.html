@@ -1,42 +1,55 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6062360145892080"
-     crossorigin="anonymous"></script>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQG7VWLLQ9"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
 
-  gtag('config', 'G-EQG7VWLLQ9');
-</script>
+<head>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6062360145892080"
+    crossorigin="anonymous"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-EQG7VWLLQ9"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+
+    gtag('config', 'G-EQG7VWLLQ9');
+  </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Medical Infusion Rate Calculator</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="shared.css">
 
   <style>
     :root {
       /* Primary Accent: Calm, Professional Green */
-      --primary-accent: #059669; /* Emerald 600 */
-      --primary-accent-dark: #065f46; /* Emerald 800 */
-      --primary-accent-light: rgba(5, 150, 105, 0.1); /* Emerald 600 w/ 10% alpha */
+      --primary-accent: #059669;
+      /* Emerald 600 */
+      --primary-accent-dark: #065f46;
+      /* Emerald 800 */
+      --primary-accent-light: rgba(5, 150, 105, 0.1);
+      /* Emerald 600 w/ 10% alpha */
 
       /* Neutrals: Warm, "Classy" Stone Grays */
-      --bg-primary: #f5f5f4; /* Stone 100 (Warmer than Slate 50) */
-      --bg-secondary: #ffffff; /* White */
-      --bg-card: #ffffff; /* White */
+      --bg-primary: #f5f5f4;
+      /* Stone 100 (Warmer than Slate 50) */
+      --bg-secondary: #ffffff;
+      /* White */
+      --bg-card: #ffffff;
+      /* White */
 
-      --text-primary: #292524; /* Stone 800 (Softer than pure black) */
-      --text-secondary: #57534e; /* Stone 600 */
-      --text-tertiary: #78716c; /* Stone 500 */
+      --text-primary: #292524;
+      /* Stone 800 (Softer than pure black) */
+      --text-secondary: #57534e;
+      /* Stone 600 */
+      --text-tertiary: #78716c;
+      /* Stone 500 */
 
-      --border-color: #e7e5e4; /* Stone 200 */
+      --border-color: #e7e5e4;
+      /* Stone 200 */
 
       /* Standard Shadows (can remain the same) */
       --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
@@ -46,24 +59,38 @@
 
       /* Glass/Sticky Backgrounds */
       --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-border: rgba(231, 229, 228, 0.7); /* Stone 200 w/ alpha */
+      --glass-border: rgba(231, 229, 228, 0.7);
+      /* Stone 200 w/ alpha */
 
       /* --- Updated Drug Category Colors (More Cohesive) --- */
-      --induction: #0ea5e9; /* Sky 500 */
-      --muscle-relaxant: #f59e0b; /* Amber 500 */
-      --analgesic: #059669; /* Emerald 600 (Matches Primary) */
-      --adjunct: #8b5cf6; /* Violet 500 */
-      --reversal: #ef4444; /* Red 500 (Alert) */
-      --emergency: #f97316; /* Orange 500 (High Alert) */
-      --steroid: #14b8a6; /* Teal 500 */
-      --antiemetic: #84cc16; /* Lime 500 */
-      --local-anesthetic: #f43f5e; /* Rose 500 */
-      --infusion: #06b6d4; /* Cyan 500 */
-      --antibiotic: #78716c; /* Stone 500 (Matches Tertiary Text) */
+      --induction: #0ea5e9;
+      /* Sky 500 */
+      --muscle-relaxant: #f59e0b;
+      /* Amber 500 */
+      --analgesic: #059669;
+      /* Emerald 600 (Matches Primary) */
+      --adjunct: #8b5cf6;
+      /* Violet 500 */
+      --reversal: #ef4444;
+      /* Red 500 (Alert) */
+      --emergency: #f97316;
+      /* Orange 500 (High Alert) */
+      --steroid: #14b8a6;
+      /* Teal 500 */
+      --antiemetic: #84cc16;
+      /* Lime 500 */
+      --local-anesthetic: #f43f5e;
+      /* Rose 500 */
+      --infusion: #06b6d4;
+      /* Cyan 500 */
+      --antibiotic: #78716c;
+      /* Stone 500 (Matches Tertiary Text) */
 
       /* Semantic Alerts */
-      --caution-color: #f59e0b; /* Amber 500 */
-      --reset-color: #ef4444; /* Red 500 */
+      --caution-color: #f59e0b;
+      /* Amber 500 */
+      --reset-color: #ef4444;
+      /* Red 500 */
 
       --radius-card: 12px;
       --radius-input: 8px;
@@ -74,20 +101,30 @@
 
     body.dark-mode {
       /* Primary Accent: Lighter green for dark BG */
-      --primary-accent: #34d399; /* Emerald 400 */
-      --primary-accent-dark: #10b981; /* Emerald 500 */
-      --primary-accent-light: rgba(52, 211, 153, 0.1); /* Emerald 400 w/ 10% alpha */
+      --primary-accent: #34d399;
+      /* Emerald 400 */
+      --primary-accent-dark: #10b981;
+      /* Emerald 500 */
+      --primary-accent-light: rgba(52, 211, 153, 0.1);
+      /* Emerald 400 w/ 10% alpha */
 
       /* Neutrals: Warm, Dark Stone */
-      --bg-primary: #1c1917; /* Stone 900 */
-      --bg-secondary: #292524; /* Stone 800 (Card Color) */
-      --bg-card: #292524; /* Stone 800 */
+      --bg-primary: #1c1917;
+      /* Stone 900 */
+      --bg-secondary: #292524;
+      /* Stone 800 (Card Color) */
+      --bg-card: #292524;
+      /* Stone 800 */
 
-      --text-primary: #f5f5f4; /* Stone 100 */
-      --text-secondary: #a8a29e; /* Stone 400 */
-      --text-tertiary: #78716c; /* Stone 500 */
+      --text-primary: #f5f5f4;
+      /* Stone 100 */
+      --text-secondary: #a8a29e;
+      /* Stone 400 */
+      --text-tertiary: #78716c;
+      /* Stone 500 */
 
-      --border-color: #44403c; /* Stone 700 */
+      --border-color: #44403c;
+      /* Stone 700 */
 
       /* Shadows (darkened for dark mode) */
       --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
@@ -96,15 +133,20 @@
       --shadow-hover: var(--shadow-lg);
 
       /* Glass/Sticky Backgrounds */
-      --glass-bg: rgba(41, 37, 36, 0.85); /* Stone 800 w/ alpha */
-      --glass-border: rgba(68, 64, 60, 0.7); /* Stone 700 w/ alpha */
-      
+      --glass-bg: rgba(41, 37, 36, 0.85);
+      /* Stone 800 w/ alpha */
+      --glass-border: rgba(68, 64, 60, 0.7);
+      /* Stone 700 w/ alpha */
+
       /* Drug colors are the same, they pop nicely on this dark background */
 
       /* Semantic Alerts (Lighter for dark BG) */
-      --caution-color: #fcd34d; /* Amber 300 */
-      --reset-color: #f87171; /* Red 400 */
-      --emergency: #fbbf24; /* Amber 400 */
+      --caution-color: #fcd34d;
+      /* Amber 300 */
+      --reset-color: #f87171;
+      /* Red 400 */
+      --emergency: #fbbf24;
+      /* Amber 400 */
     }
 
     * {
@@ -116,33 +158,41 @@
     }
 
     html {
-        scroll-behavior: smooth;
+      scroll-behavior: smooth;
     }
 
     body {
-      font-family: 'Poppins', sans-serif; /* New Font */
+      font-family: 'Manrope', sans-serif;
+      /* Unified font */
       background: var(--bg-primary);
       color: var(--text-primary);
-      line-height: 1.7; /* MODIFIED: Increased for readability */
-      font-size: 14px; /* MODIFIED: Was 0.9rem */
+      line-height: 1.7;
+      /* MODIFIED: Increased for readability */
+      font-size: 14px;
+      /* MODIFIED: Was 0.9rem */
       transition: background-color 0.4s var(--anim-bezier), color 0.4s var(--anim-bezier), font-size 0.3s var(--anim-bezier);
       user-select: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
       overflow-x: hidden;
-      overscroll-behavior: contain; /* NEW: Prevents overscroll bounce */
-      text-rendering: optimizeLegibility; /* NEW: Improves font rendering */
+      overscroll-behavior: contain;
+      /* NEW: Prevents overscroll bounce */
+      text-rendering: optimizeLegibility;
+      /* NEW: Improves font rendering */
     }
-    
+
     /* NEW: Tighter letter spacing for headings */
-    h1, h2, h3 {
-      letter-spacing: -0.02em; 
+    h1,
+    h2,
+    h3 {
+      letter-spacing: -0.02em;
     }
 
     /* NEW: Use Tabular Numbers for all numeric-heavy elements */
     .calculation-result,
     .volume-result,
-    .result-value, /* Added for Inf.html */
+    .result-value,
+    /* Added for Inf.html */
     #font-size-indicator {
       font-feature-settings: "tnum" on;
       font-variant-numeric: tabular-nums;
@@ -154,9 +204,11 @@
       font-variant-numeric: tabular-nums;
     }
 
-    input, textarea, select {
+    input,
+    textarea,
+    select {
       user-select: text !important;
-      font-family: 'Poppins', sans-serif;
+      font-family: 'Manrope', sans-serif;
     }
 
     .container {
@@ -168,15 +220,23 @@
     }
 
     @keyframes containerFadeIn {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-accent), var(--primary-accent-dark));
       color: white;
       padding: 15px;
-      border-radius: var(--radius-card); /* MODIFIED: Restored original radius */
+      border-radius: var(--radius-card);
+      /* MODIFIED: Restored original radius */
       box-shadow: var(--shadow-md);
       margin-bottom: 15px;
       display: flex;
@@ -184,7 +244,8 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 10px;
-      position: relative; /* MODIFIED: Removed sticky */
+      position: relative;
+      /* MODIFIED: Removed sticky */
       overflow: hidden;
     }
 
@@ -197,22 +258,31 @@
       height: 200%;
       background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0) 70%);
       transform: rotate(30deg);
-      
+
       /* MODIFIED: Use long-hand properties for easier overriding */
       animation-name: shimmer;
-      animation-duration: 4s; /* Base duration */
+      animation-duration: 4s;
+      /* Base duration */
       animation-iteration-count: infinite;
-      animation-direction: alternate; /* This makes it go back and forth */
-      animation-timing-function: ease-in-out; /* This makes the start/end smoother */
+      animation-direction: alternate;
+      /* This makes it go back and forth */
+      animation-timing-function: ease-in-out;
+      /* This makes the start/end smoother */
     }
 
     @keyframes shimmer {
-        0% { transform: translate(-30%, -30%) rotate(30deg); }
-        100% { transform: translate(30%, 30%) rotate(30deg); }
+      0% {
+        transform: translate(-30%, -30%) rotate(30deg);
+      }
+
+      100% {
+        transform: translate(30%, 30%) rotate(30deg);
+      }
     }
 
     h1 {
-      font-size: 1.5em; /* MODIFIED: Was 1.6em */
+      font-size: 1.5em;
+      /* MODIFIED: Was 1.6em */
       font-weight: 700;
       z-index: 1;
       /* Allow shrinking on very small screens */
@@ -222,10 +292,11 @@
 
     /* --- NEW --- */
     .header-controls {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-shrink: 0; /* Don't let controls shrink */
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+      /* Don't let controls shrink */
     }
 
     /* --- NEW --- */
@@ -235,7 +306,8 @@
       box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
       display: flex;
       align-items: center;
-      padding: 2px; /* Small padding */
+      padding: 2px;
+      /* Small padding */
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       z-index: 1;
@@ -247,17 +319,20 @@
       border: none;
       color: white;
       cursor: pointer;
-      font-size: 1em; /* Icon size */
+      font-size: 1em;
+      /* Icon size */
       padding: 6px 8px;
-      border-radius: 50%; /* Round buttons */
+      border-radius: 50%;
+      /* Round buttons */
       transition: all .25s var(--anim-bezier);
-      line-height: 1; /* Center icon vertically */
+      line-height: 1;
+      /* Center icon vertically */
     }
 
     /* --- NEW --- */
     .font-adjust-btn:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: scale(1.1);
+      background: rgba(255, 255, 255, 0.3);
+      transform: scale(1.1);
     }
 
     /* --- NEW --- */
@@ -266,7 +341,8 @@
       font-weight: 600;
       font-size: .75em;
       padding: 0 4px;
-      min-width: 40px; /* Prevent jiggling */
+      min-width: 40px;
+      /* Prevent jiggling */
       text-align: center;
       user-select: none;
     }
@@ -277,7 +353,7 @@
       border: none;
       border-radius: 50px;
       padding: 8px 16px;
-      cursor: pointer; 
+      cursor: pointer;
       font-size: .75em;
       font-weight: 600;
       box-shadow: 0 2px 5px rgba(0, 0, 0, .2);
@@ -286,7 +362,8 @@
       z-index: 1;
       display: flex;
       align-items: center;
-      justify-content: center; /* Center content */
+      justify-content: center;
+      /* Center content */
       gap: 8px;
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -297,9 +374,9 @@
     }
 
     .dark-mode-toggle:hover {
-        background: rgba(255, 255, 255, 0.3);
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
+      background: rgba(255, 255, 255, 0.3);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, .2);
     }
 
     .dark-mode-toggle:active {
@@ -307,13 +384,13 @@
     }
 
     .dark-mode-toggle i {
-        /* Animation for icon */
-        transition: transform 0.4s var(--anim-bezier);
+      /* Animation for icon */
+      transition: transform 0.4s var(--anim-bezier);
     }
 
     body.dark-mode .dark-mode-toggle i {
-        /* Rotate icon in dark mode */
-        transform: rotate(180deg);
+      /* Rotate icon in dark mode */
+      transform: rotate(180deg);
     }
 
     .section {
@@ -332,7 +409,8 @@
     }
 
     .section h2 {
-      font-size: 1.25em; /* MODIFIED: Was 1.3em */
+      font-size: 1.25em;
+      /* MODIFIED: Was 1.3em */
       font-weight: 600;
       margin-bottom: 12px;
       color: var(--text-primary);
@@ -348,23 +426,30 @@
     }
 
     .warning {
-      background: #fffbeb; /* Amber 50 */
-      border-left: 5px solid #f59e0b; /* Amber 500 */
+      background: #fffbeb;
+      /* Amber 50 */
+      border-left: 5px solid #f59e0b;
+      /* Amber 500 */
       padding: 12px;
       border-radius: 8px;
       font-size: 0.8em;
-      color: #b45309; /* Amber 700 */
+      color: #b45309;
+      /* Amber 700 */
       font-weight: 500;
-      margin-bottom: 15px; /* Added spacing */
+      margin-bottom: 15px;
+      /* Added spacing */
       box-shadow: var(--shadow);
     }
 
     body.dark-mode .warning {
-      background: #451a03; /* Amber 900 */
-      color: #fcd34d; /* Amber 300 */
-      border-left: 5px solid #f59e0b; /* Amber 500 */
+      background: #451a03;
+      /* Amber 900 */
+      color: #fcd34d;
+      /* Amber 300 */
+      border-left: 5px solid #f59e0b;
+      /* Amber 500 */
     }
-    
+
     .input-group {
       display: flex;
       flex-direction: column;
@@ -379,7 +464,8 @@
       display: block;
     }
 
-    .input-field input, .input-field select {
+    .input-field input,
+    .input-field select {
       width: 100%;
       padding: 10px 12px;
       border: 2px solid var(--border-color);
@@ -388,25 +474,28 @@
       background: var(--bg-primary);
       color: var(--text-primary);
       transition: border-color .3s var(--anim-bezier), box-shadow .3s var(--anim-bezier);
-      appearance: none; /* For select consistency */
+      appearance: none;
+      /* For select consistency */
     }
 
-    .input-field input:focus, .input-field select:focus {
+    .input-field input:focus,
+    .input-field select:focus {
       outline: none;
       border-color: var(--primary-accent);
       box-shadow: 0 0 0 3px var(--primary-accent-light);
     }
-    
+
     /* Make select dropdown arrows visible */
     .input-field select {
-        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2378716c' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
-        background-position: right 0.5rem center;
-        background-repeat: no-repeat;
-        background-size: 1.5em 1.5em;
-        padding-right: 2.5rem;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%2378716c' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 0.5rem center;
+      background-repeat: no-repeat;
+      background-size: 1.5em 1.5em;
+      padding-right: 2.5rem;
     }
+
     body.dark-mode .input-field select {
-         background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a8a29e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23a8a29e' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
     }
 
 
@@ -418,7 +507,8 @@
       border-radius: 8px;
       font-size: 0.85em;
       color: var(--text-secondary);
-      border: 1px solid var(--border-color); /* Added border for definition */
+      border: 1px solid var(--border-color);
+      /* Added border for definition */
     }
 
     .info-box strong {
@@ -439,12 +529,15 @@
         grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
         gap: 15px;
       }
+
       .container {
         padding: 20px 15px;
       }
+
       h1 {
         font-size: 2em;
       }
+
       .section h2 {
         font-size: 1.5em;
       }
@@ -476,50 +569,58 @@
     }
 
     .calculator-title::before {
-      content: none; 
+      content: none;
     }
-    
+
     .calculator-title i {
-        color: var(--infusion);
-        margin-right: 8px;
+      color: var(--infusion);
+      margin-right: 8px;
     }
-    
+
     /* --- NEW: Dilution Helper Card Style --- */
     .calculator-card.dilution-helper {
-        border-left-color: var(--adjunct);
+      border-left-color: var(--adjunct);
     }
+
     .calculator-card.dilution-helper .calculator-title i {
-        color: var(--adjunct);
+      color: var(--adjunct);
     }
+
     .calculator-card.dilution-helper .result-value {
-        color: var(--adjunct);
+      color: var(--adjunct);
     }
+
     body.dark-mode .calculator-card.dilution-helper .result-value {
-        color: var(--adjunct); /* Keep color in dark mode */
+      color: var(--adjunct);
+      /* Keep color in dark mode */
     }
+
     /* --- END NEW --- */
 
 
     /* Results */
     .calculation-result {
-      background: var(--bg-primary); /* Use primary bg for contrast */
+      background: var(--bg-primary);
+      /* Use primary bg for contrast */
       padding: 10px;
       border-radius: var(--radius-input);
       margin-top: 12px;
       border: 1px solid var(--border-color);
     }
-    
+
     .result-value {
       font-weight: 800;
       font-size: 1.4em;
-      color: var(--infusion); /* Use infusion color */
+      color: var(--infusion);
+      /* Use infusion color */
       text-align: center;
       margin: 5px 0;
       line-height: 1.2;
     }
-    
+
     body.dark-mode .result-value {
-        color: var(--infusion); /* Keep infusion color in dark mode */
+      color: var(--infusion);
+      /* Keep infusion color in dark mode */
     }
 
     .result-label {
@@ -536,36 +637,36 @@
       margin-top: 5px;
       font-style: italic;
     }
-    
+
     /* Utility classes for Infusion-specific reference section */
     .reference-card-title {
-        font-size: 1.1em;
-        font-weight: 700;
-        color: var(--text-primary);
-        margin-bottom: 10px;
-        display: flex;
-        align-items: center;
-        gap: 8px;
+      font-size: 1.1em;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    
+
     .reference-card-title i {
-        color: var(--infusion);
+      color: var(--infusion);
     }
 
     .reference-list div {
-        margin-bottom: 8px;
-        padding: 5px 0;
-        border-bottom: 1px dotted var(--border-color);
+      margin-bottom: 8px;
+      padding: 5px 0;
+      border-bottom: 1px dotted var(--border-color);
     }
-    
+
     .reference-list div:last-child {
-        border-bottom: none;
-        margin-bottom: 0;
+      border-bottom: none;
+      margin-bottom: 0;
     }
-    
+
     .reference-list strong {
-        color: var(--text-primary);
-        font-weight: 600;
+      color: var(--text-primary);
+      font-weight: 600;
     }
 
     footer {
@@ -582,46 +683,58 @@
       text-decoration: none;
       font-weight: 600;
     }
-    
+
     footer a:hover {
-        text-decoration: underline;
+      text-decoration: underline;
     }
-    
+
     @media (max-width: 480px) {
-        .input-field input, .input-field select {
-            padding: 8px 10px;
-            font-size: 16px; /* Prevent iOS zoom */
-        }
-        input[type="number"] {
-            font-size: 16px !important; /* Prevent iOS zoom */
-        }
-        
-        /* Header adjustments from Mod.html */
-        header::before {
-            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%);
-            animation-duration: 2.5s;
-        }
-        .header-controls {
-            flex-wrap: wrap; 
-            justify-content: flex-end;
-            flex-grow: 1; 
-            gap: 8px;
-        }
-        .font-size-control {
-            padding: 2px;
-        }
-        .font-adjust-btn {
-            padding: 4px 6px;
-            font-size: 0.9em;
-        }
-        .dark-mode-toggle {
-            padding: 6px 12px;
-            font-size: 0.7em;
-            min-width: 100px; /* Smaller min-width */
-        }
-        h1 {
-            font-size: 1.2em; /* Smaller H1 on mobile */
-        }
+
+      .input-field input,
+      .input-field select {
+        padding: 8px 10px;
+        font-size: 16px;
+        /* Prevent iOS zoom */
+      }
+
+      input[type="number"] {
+        font-size: 16px !important;
+        /* Prevent iOS zoom */
+      }
+
+      /* Header adjustments from Mod.html */
+      header::before {
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0) 60%);
+        animation-duration: 2.5s;
+      }
+
+      .header-controls {
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        flex-grow: 1;
+        gap: 8px;
+      }
+
+      .font-size-control {
+        padding: 2px;
+      }
+
+      .font-adjust-btn {
+        padding: 4px 6px;
+        font-size: 0.9em;
+      }
+
+      .dark-mode-toggle {
+        padding: 6px 12px;
+        font-size: 0.7em;
+        min-width: 100px;
+        /* Smaller min-width */
+      }
+
+      h1 {
+        font-size: 1.2em;
+        /* Smaller H1 on mobile */
+      }
     }
   </style>
 </head>
@@ -631,49 +744,55 @@
     <header>
       <h1><i class="fas fa-calculator"></i> Medical Infusion Rate Calculator</h1>
       <div class="header-controls">
-          <div class="font-size-control">
-              <button class="font-adjust-btn" onclick="adjustFontSize(-1)" aria-label="Decrease font size">
-                  <i class="fas fa-search-minus"></i>
-              </button>
-              <span id="font-size-indicator">100%</span>
-              <button class="font-adjust-btn" onclick="adjustFontSize(1)" aria-label="Increase font size">
-                  <i class="fas fa-search-plus"></i>
-              </button>
-          </div>
-          <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
-              <i class="fas fa-moon"></i> <span>Dark Mode</span>
+        <div class="font-size-control">
+          <button class="font-adjust-btn" onclick="adjustFontSize(-1)" aria-label="Decrease font size">
+            <i class="fas fa-search-minus"></i>
           </button>
+          <span id="font-size-indicator">100%</span>
+          <button class="font-adjust-btn" onclick="adjustFontSize(1)" aria-label="Increase font size">
+            <i class="fas fa-search-plus"></i>
+          </button>
+        </div>
+        <button class="dark-mode-toggle" onclick="toggleDarkMode()" aria-label="Toggle dark mode">
+          <i class="fas fa-moon"></i> <span>Dark Mode</span>
+        </button>
       </div>
     </header>
 
     <div class="warning">
-      <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This calculator is for educational and reference purposes only. Always verify calculations and use professional clinical judgment. The developers disclaim all liability for damages arising from the use of this tool.
+      <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This calculator is for educational and
+      reference purposes only. Always verify calculations and use professional clinical judgment. The developers
+      disclaim all liability for damages arising from the use of this tool.
     </div>
 
     <section class="section">
       <h2><i class="fas fa-syringe"></i> Infusion Rate Calculators</h2>
       <div class="info-box">
-        <strong>Quick Guide:</strong> Select the appropriate calculator based on your needs. All calculators work in real-time as you input values. (Note: 1% solution = 10 mg/mL)
+        <strong>Quick Guide:</strong> Select the appropriate calculator based on your needs. All calculators work in
+        real-time as you input values. (Note: 1% solution = 10 mg/mL)
       </div>
-      
+
       <div class="calculator-grid">
-        
+
         <div class="calculator-card">
           <div class="calculator-title"><i class="fas fa-tachometer-alt"></i> Rate Calculator (mL/hr & gtts/min)</div>
           <div class="input-group">
             <div class="input-field">
               <label for="total-volume">Total Volume (mL)</label>
-              <input type="number" id="total-volume" placeholder="Enter volume" step="0.1" min="0" oninput="calculateRate()">
+              <input type="number" id="total-volume" placeholder="Enter volume" step="0.1" min="0"
+                oninput="calculateRate()">
             </div>
-            
+
             <div class="input-field">
               <label for="total-time">Total Time</label>
               <div style="display: flex; gap: 10px;">
-                <input type="number" id="time-hours" placeholder="Hours" step="0.1" min="0" oninput="calculateRate()" style="flex: 1;">
-                <input type="number" id="time-minutes" placeholder="Minutes" step="1" min="0" max="59" oninput="calculateRate()" style="flex: 1;">
+                <input type="number" id="time-hours" placeholder="Hours" step="0.1" min="0" oninput="calculateRate()"
+                  style="flex: 1;">
+                <input type="number" id="time-minutes" placeholder="Minutes" step="1" min="0" max="59"
+                  oninput="calculateRate()" style="flex: 1;">
               </div>
             </div>
-            
+
             <div class="input-field">
               <label for="drop-factor">Drop Factor (gtts/mL)</label>
               <select id="drop-factor" onchange="calculateRate()">
@@ -683,10 +802,11 @@
                 <option value="60">Microdrip - 60 gtts/mL</option>
                 <option value="custom">Custom</option>
               </select>
-              <input type="number" id="custom-drop-factor" placeholder="Enter custom value" step="1" min="1" style="display: none; margin-top: 5px;" oninput="calculateRate()">
+              <input type="number" id="custom-drop-factor" placeholder="Enter custom value" step="1" min="1"
+                style="display: none; margin-top: 5px;" oninput="calculateRate()">
             </div>
           </div>
-          
+
           <div class="calculation-result">
             <div class="result-label">Infusion Rate</div>
             <div class="result-value" id="rate-result">--</div>
@@ -701,9 +821,10 @@
           <div class="input-group">
             <div class="input-field">
               <label for="desired-dose">Desired Dose</label>
-              <input type="number" id="desired-dose" placeholder="Enter dose" step="0.1" min="0" oninput="calculateDoseRate()">
+              <input type="number" id="desired-dose" placeholder="Enter dose" step="0.1" min="0"
+                oninput="calculateDoseRate()">
             </div>
-            
+
             <div class="input-field">
               <label for="dose-unit">Dose Unit</label>
               <select id="dose-unit" onchange="calculateDoseRate()">
@@ -715,16 +836,18 @@
                 <option value="units/hr">units/hr</option>
               </select>
             </div>
-            
+
             <div class="input-field">
               <label for="patient-weight">Patient Weight (kg)</label>
-              <input type="number" id="patient-weight" placeholder="Enter weight" step="0.1" min="0" oninput="calculateDoseRate()">
+              <input type="number" id="patient-weight" placeholder="Enter weight" step="0.1" min="0"
+                oninput="calculateDoseRate()">
             </div>
-            
+
             <div class="input-field">
               <label for="med-concentration">Medication Concentration</label>
               <div style="display: flex; gap: 5px; align-items: center;">
-                <input type="number" id="med-amount" placeholder="Amount" step="0.1" min="0" oninput="calculateDoseRate()" style="flex: 1;">
+                <input type="number" id="med-amount" placeholder="Amount" step="0.1" min="0"
+                  oninput="calculateDoseRate()" style="flex: 1;">
                 <select id="med-unit" onchange="calculateDoseRate()" style="flex: 1;">
                   <option value="mg">mg</option>
                   <option value="mcg">mcg</option>
@@ -732,12 +855,13 @@
                   <option value="units">units</option>
                 </select>
                 <span style="color: var(--text-secondary); font-size: 0.9em;">in</span>
-                <input type="number" id="med-volume" placeholder="Volume" step="0.1" min="0" oninput="calculateDoseRate()" style="flex: 1;">
+                <input type="number" id="med-volume" placeholder="Volume" step="0.1" min="0"
+                  oninput="calculateDoseRate()" style="flex: 1;">
                 <span style="color: var(--text-secondary); font-size: 0.9em;">mL</span>
               </div>
             </div>
           </div>
-          
+
           <div class="calculation-result">
             <div class="result-label">Infusion Rate</div>
             <div class="result-value" id="dose-rate-result">--</div>
@@ -750,15 +874,17 @@
           <div class="input-group">
             <div class="input-field">
               <label for="duration-volume">Total Volume (mL)</label>
-              <input type="number" id="duration-volume" placeholder="Enter volume" step="0.1" min="0" oninput="calculateDuration()">
+              <input type="number" id="duration-volume" placeholder="Enter volume" step="0.1" min="0"
+                oninput="calculateDuration()">
             </div>
-            
+
             <div class="input-field">
               <label for="infusion-rate">Infusion Rate (mL/hr)</label>
-              <input type="number" id="infusion-rate" placeholder="Enter rate" step="0.1" min="0" oninput="calculateDuration()">
+              <input type="number" id="infusion-rate" placeholder="Enter rate" step="0.1" min="0"
+                oninput="calculateDuration()">
             </div>
           </div>
-          
+
           <div class="calculation-result">
             <div class="result-label">Infusion Duration</div>
             <div class="result-value" id="duration-result">--</div>
@@ -771,46 +897,52 @@
           <div class="input-group">
             <div class="input-field">
               <label for="volume-rate">Infusion Rate (mL/hr)</label>
-              <input type="number" id="volume-rate" placeholder="Enter rate" step="0.1" min="0" oninput="calculateVolume()">
+              <input type="number" id="volume-rate" placeholder="Enter rate" step="0.1" min="0"
+                oninput="calculateVolume()">
             </div>
-            
+
             <div class="input-field">
               <label for="infusion-time">Infusion Time</label>
               <div style="display: flex; gap: 10px;">
-                <input type="number" id="volume-hours" placeholder="Hours" step="0.1" min="0" oninput="calculateVolume()" style="flex: 1;">
-                <input type="number" id="volume-minutes" placeholder="Minutes" step="1" min="0" max="59" oninput="calculateVolume()" style="flex: 1;">
+                <input type="number" id="volume-hours" placeholder="Hours" step="0.1" min="0"
+                  oninput="calculateVolume()" style="flex: 1;">
+                <input type="number" id="volume-minutes" placeholder="Minutes" step="1" min="0" max="59"
+                  oninput="calculateVolume()" style="flex: 1;">
               </div>
             </div>
           </div>
-          
+
           <div class="calculation-result">
             <div class="result-label">Total Volume</div>
             <div class="result-value" id="volume-result">--</div>
             <div class="result-note" id="volume-note"></div>
           </div>
         </div>
-        
+
         <div class="calculator-card dilution-helper">
           <div class="calculator-title"><i class="fas fa-vial"></i> Dilution Helper (C₁V₁ = C₂V₂)</div>
           <div class="input-group">
             <div class="input-field">
               <label>Initial Solution (C₁V₁)</label>
               <div style="display: flex; gap: 5px; align-items: center;">
-                <input type="number" id="initial-conc" placeholder="Conc." step="0.1" min="0" oninput="calculateDilution()" style="flex: 1;">
+                <input type="number" id="initial-conc" placeholder="Conc." step="0.1" min="0"
+                  oninput="calculateDilution()" style="flex: 1;">
                 <select id="initial-conc-unit" onchange="calculateDilution()" style="flex: 1;">
                   <option value="mg/ml">mg/mL</option>
                   <option value="%">%</option>
                 </select>
                 <span style="color: var(--text-secondary); font-size: 0.9em;">in</span>
-                <input type="number" id="initial-volume" placeholder="Volume" step="0.1" min="0" oninput="calculateDilution()" style="flex: 1;">
+                <input type="number" id="initial-volume" placeholder="Volume" step="0.1" min="0"
+                  oninput="calculateDilution()" style="flex: 1;">
                 <span style="color: var(--text-secondary); font-size: 0.9em;">mL</span>
               </div>
             </div>
-            
+
             <div class="input-field">
               <label>Desired Concentration (C₂)</label>
               <div style="display: flex; gap: 5px; align-items: center;">
-                <input type="number" id="desired-conc" placeholder="Conc." step="0.1" min="0" oninput="calculateDilution()" style="flex: 2;">
+                <input type="number" id="desired-conc" placeholder="Conc." step="0.1" min="0"
+                  oninput="calculateDilution()" style="flex: 2;">
                 <select id="desired-conc-unit" onchange="calculateDilution()" style="flex: 1;">
                   <option value="mg/ml">mg/mL</option>
                   <option value="%">%</option>
@@ -818,7 +950,7 @@
               </div>
             </div>
           </div>
-          
+
           <div class="calculation-result">
             <div class="result-label">Diluent to Add</div>
             <div class="result-value" id="diluent-to-add-result">--</div>
@@ -827,15 +959,16 @@
             <div class="result-note" id="dilution-note"></div>
           </div>
         </div>
-        </div>
+      </div>
     </section>
 
     <section class="section">
       <h2><i class="fas fa-prescription"></i> Common Infusion Medications Reference</h2>
       <div class="info-box">
-        <strong>Reference:</strong> Standard concentrations for common IV infusions. Always verify with your institution's protocols.
+        <strong>Reference:</strong> Standard concentrations for common IV infusions. Always verify with your
+        institution's protocols.
       </div>
-      
+
       <div class="calculator-grid">
         <div class="calculator-card">
           <div class="reference-card-title"><i class="fas fa-heartbeat"></i> Vasoactive Drugs</div>
@@ -846,7 +979,7 @@
             <div><strong>Dobutamine:</strong> 500 mg in 250 mL (2000 mcg/mL)</div>
           </div>
         </div>
-        
+
         <div class="calculator-card">
           <div class="reference-card-title"><i class="fas fa-bed"></i> Sedatives & Analgesics</div>
           <div class="reference-list" style="font-size: 0.85em; color: var(--text-secondary);">
@@ -856,7 +989,7 @@
             <div><strong>Morphine:</strong> 50 mg in 50 mL (1 mg/mL)</div>
           </div>
         </div>
-        
+
         <div class="calculator-card">
           <div class="reference-card-title"><i class="fas fa-first-aid"></i> Other Common Infusions</div>
           <div class="reference-list" style="font-size: 0.85em; color: var(--text-secondary);">
@@ -908,20 +1041,20 @@
       localStorage.setItem('darkMode', isDark);
       updateDarkModeButton();
     }
-    
+
     function updateDarkModeButton() {
       const isDark = document.body.classList.contains('dark-mode');
       const icon = document.querySelector('.dark-mode-toggle i');
       const text = document.querySelector('.dark-mode-toggle span');
-      if (isDark) { 
-          icon.className = 'fas fa-sun'; 
-          text.textContent = 'Light Mode'; 
-      } else { 
-          icon.className = 'fas fa-moon'; 
-          text.textContent = 'Dark Mode'; 
+      if (isDark) {
+        icon.className = 'fas fa-sun';
+        text.textContent = 'Light Mode';
+      } else {
+        icon.className = 'fas fa-moon';
+        text.textContent = 'Dark Mode';
       }
     }
-    
+
     // --- Original Calculator Logic (from Inf.html) ---
 
     // Rate Calculator (mL/hr & gtts/min)
@@ -929,41 +1062,41 @@
       const totalVolume = parseFloat(document.getElementById('total-volume').value);
       const timeHours = parseFloat(document.getElementById('time-hours').value) || 0;
       const timeMinutes = parseFloat(document.getElementById('time-minutes').value) || 0;
-      
+
       const dropFactorSelect = document.getElementById('drop-factor');
       let dropFactor;
-      
+
       if (dropFactorSelect.value === 'custom') {
         dropFactor = parseFloat(document.getElementById('custom-drop-factor').value);
       } else {
         dropFactor = parseFloat(dropFactorSelect.value);
       }
-      
+
       if (!totalVolume || totalVolume <= 0) {
         document.getElementById('rate-result').textContent = '--';
         document.getElementById('drip-result').textContent = '--';
         document.getElementById('rate-note').textContent = 'Enter valid volume';
         return;
       }
-      
+
       const totalTimeHours = timeHours + (timeMinutes / 60);
-      
+
       if (totalTimeHours <= 0) {
         document.getElementById('rate-result').textContent = '--';
         document.getElementById('drip-result').textContent = '--';
         document.getElementById('rate-note').textContent = 'Enter valid time';
         return;
       }
-      
+
       // Calculate infusion rate (mL/hr)
       const infusionRate = totalVolume / totalTimeHours;
-      
+
       // Calculate drip rate (gtts/min)
       const dripRate = (totalVolume * dropFactor) / (totalTimeHours * 60);
-      
+
       document.getElementById('rate-result').textContent = `${infusionRate.toFixed(1)} mL/hr`;
       document.getElementById('drip-result').textContent = `${dripRate.toFixed(1)} gtts/min`;
-      
+
       let note = '';
       if (dropFactor === 60) {
         note = 'Microdrip set: mL/hr = gtts/min';
@@ -972,7 +1105,7 @@
       } else if (infusionRate < 5) {
         note = 'Low flow rate - use syringe pump';
       }
-      
+
       document.getElementById('rate-note').textContent = note;
     }
 
@@ -984,17 +1117,17 @@
       const medAmount = parseFloat(document.getElementById('med-amount').value);
       const medUnit = document.getElementById('med-unit').value;
       const medVolume = parseFloat(document.getElementById('med-volume').value);
-      
+
       if (!desiredDose || desiredDose <= 0 || !medAmount || medAmount <= 0 || !medVolume || medVolume <= 0) {
         document.getElementById('dose-rate-result').textContent = '--';
         document.getElementById('dose-rate-note').textContent = 'Enter valid values';
         return;
       }
-      
+
       // Convert everything to consistent units (mcg)
       let doseInMcgPerMin;
-      
-      switch(doseUnit) {
+
+      switch (doseUnit) {
         case 'mcg/kg/min':
           if (!patientWeight || patientWeight <= 0) {
             document.getElementById('dose-rate-result').textContent = '--';
@@ -1032,11 +1165,11 @@
         default:
           doseInMcgPerMin = desiredDose;
       }
-      
+
       // Calculate concentration in mcg/mL
       let concentrationMcgPerMl;
-      
-      switch(medUnit) {
+
+      switch (medUnit) {
         case 'mg':
           concentrationMcgPerMl = (medAmount * 1000) / medVolume;
           break;
@@ -1053,11 +1186,11 @@
         default:
           concentrationMcgPerMl = medAmount / medVolume;
       }
-      
+
       // Calculate infusion rate (mL/hr)
       // Formula: (dose in mcg/min * 60 min/hr) / concentration in mcg/mL
       let infusionRate;
-      
+
       if (doseUnit === 'units/kg/hr' || doseUnit === 'units/hr') {
         // For medications dosed in units/hr
         infusionRate = desiredDose / (medAmount / medVolume);
@@ -1067,9 +1200,9 @@
       } else {
         infusionRate = (doseInMcgPerMin * 60) / concentrationMcgPerMl;
       }
-      
+
       document.getElementById('dose-rate-result').textContent = `${infusionRate.toFixed(1)} mL/hr`;
-      
+
       let note = '';
       if (infusionRate > 150) {
         note = 'High flow rate - verify pump limits';
@@ -1078,7 +1211,7 @@
       } else if (infusionRate < 5) {
         note = 'Low flow rate - consider syringe pump';
       }
-      
+
       document.getElementById('dose-rate-note').textContent = note;
     }
 
@@ -1086,17 +1219,17 @@
     function calculateDuration() {
       const totalVolume = parseFloat(document.getElementById('duration-volume').value);
       const infusionRate = parseFloat(document.getElementById('infusion-rate').value);
-      
+
       if (!totalVolume || totalVolume <= 0 || !infusionRate || infusionRate <= 0) {
         document.getElementById('duration-result').textContent = '--';
         document.getElementById('duration-note').textContent = 'Enter valid values';
         return;
       }
-      
+
       const totalHours = totalVolume / infusionRate;
       const hours = Math.floor(totalHours);
       const minutes = Math.round((totalHours - hours) * 60);
-      
+
       let durationText = '';
       if (hours > 0) {
         durationText += `${hours} hr`;
@@ -1106,13 +1239,13 @@
         if (hours > 0) durationText += ' ';
         durationText += `${minutes} min`;
       }
-      
+
       if (hours === 0 && minutes === 0) {
         durationText = 'Less than 1 minute';
       }
-      
+
       document.getElementById('duration-result').textContent = durationText;
-      
+
       let note = '';
       if (totalHours > 24) {
         const days = (totalHours / 24).toFixed(1);
@@ -1120,7 +1253,7 @@
       } else if (totalHours < 0.5) {
         note = 'Short infusion - monitor closely';
       }
-      
+
       document.getElementById('duration-note').textContent = note;
     }
 
@@ -1129,35 +1262,35 @@
       const infusionRate = parseFloat(document.getElementById('volume-rate').value);
       const volumeHours = parseFloat(document.getElementById('volume-hours').value) || 0;
       const volumeMinutes = parseFloat(document.getElementById('volume-minutes').value) || 0;
-      
+
       if (!infusionRate || infusionRate <= 0) {
         document.getElementById('volume-result').textContent = '--';
         document.getElementById('volume-note').textContent = 'Enter valid rate';
         return;
       }
-      
+
       const totalTimeHours = volumeHours + (volumeMinutes / 60);
-      
+
       if (totalTimeHours <= 0) {
         document.getElementById('volume-result').textContent = '--';
         document.getElementById('volume-note').textContent = 'Enter valid time';
         return;
       }
-      
+
       const totalVolume = infusionRate * totalTimeHours;
-      
+
       document.getElementById('volume-result').textContent = `${totalVolume.toFixed(1)} mL`;
-      
+
       let note = '';
       if (totalVolume > 1000) {
         note = 'Large volume - monitor fluid balance';
       } else if (totalVolume < 10) {
         note = 'Small volume - verify calculation';
       }
-      
+
       document.getElementById('volume-note').textContent = note;
     }
-    
+
     // --- NEW: Dilution Helper Calculator ---
     function calculateDilution() {
       const initialConcVal = parseFloat(document.getElementById('initial-conc').value);
@@ -1204,7 +1337,7 @@
         noteEl.textContent = 'Desired concentration must be less than initial concentration.';
         return;
       }
-      
+
       if (c2 === c1) {
         diluentResultEl.textContent = '0 mL';
         finalVolumeResultEl.textContent = `${v1.toFixed(1)} mL`;
@@ -1215,7 +1348,7 @@
       // Formula: C1 * V1 = C2 * V2
       // Solve for V2: V2 = (C1 * V1) / C2
       const v2 = (c1 * v1) / c2; // Final Volume
-      
+
       // Diluent to add = Final Volume - Initial Volume
       const diluentToAdd = v2 - v1;
 
@@ -1226,7 +1359,7 @@
     // --- END NEW ---
 
     // --- Merged Initialization ---
-    window.onload = function() {
+    window.onload = function () {
       // Dark mode logic (from Mod.html)
       const savedDarkMode = localStorage.getItem('darkMode') === 'true';
       if (savedDarkMode) {
@@ -1245,7 +1378,7 @@
       applyFontSize(); // Apply loaded or default font size
 
       // Original Inf.html logic
-      document.getElementById('drop-factor').addEventListener('change', function() {
+      document.getElementById('drop-factor').addEventListener('change', function () {
         const customInput = document.getElementById('custom-drop-factor');
         if (this.value === 'custom') {
           customInput.style.display = 'block';
@@ -1255,7 +1388,7 @@
           calculateRate();
         }
       });
-      
+
       // Set up initial calculations
       calculateRate();
       calculateDoseRate();
@@ -1265,4 +1398,5 @@
     };
   </script>
 </body>
+
 </html>

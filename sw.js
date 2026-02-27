@@ -1,5 +1,5 @@
-const CACHE_NAME = 'pedicalc-v6'; // Bumped to force fresh install
-const STATIC_ASSETS = [
+const CACHE_NAME = 'pedicalc-v7';
+const ASSETS = [
   './',
   './index.html',
   './manifest.json',
@@ -12,81 +12,72 @@ const STATIC_ASSETS = [
   './privacy.html'
 ];
 
-// External assets to pre-cache on install
-const EXTERNAL_ASSETS = [
-  'https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
-];
-
-// Install Event: Pre-cache static assets resiliently
-self.addEventListener('install', (event) => {
+self.addEventListener('install', event => {
   self.skipWaiting();
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => {
-      // Best-effort cache for ALL assets so one missing file doesn't break the entire PWA install
-      const allAssets = [...STATIC_ASSETS, ...EXTERNAL_ASSETS];
+    caches.open(CACHE_NAME).then(cache => {
+      // Best-effort caching with Promise.allSettled to prevent single-file 404s from breaking the entire SW
       return Promise.allSettled(
-        allAssets.map(url =>
-          fetch(url, { cache: 'reload' }) // ensure we get the latest network version
-            .then(res => {
-              if (res.ok) {
-                return cache.put(url, res);
-              } else {
-                console.warn('SW Install: Non-ok response for URL:', url, res.status);
-              }
-            })
-            .catch(err => console.warn('SW Install: Fetch failed for URL:', url, err))
+        ASSETS.map(url =>
+          fetch(url, { cache: 'reload' }).then(res => {
+            if (res.ok) cache.put(url, res);
+          })
         )
       );
     })
   );
 });
 
-// Activate Event: Clean up old cache versions
-self.addEventListener('activate', (event) => {
+self.addEventListener('activate', event => {
+  self.clients.claim();
   event.waitUntil(
-    caches.keys().then((keys) => {
+    caches.keys().then(keys => {
       return Promise.all(
         keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))
       );
     })
   );
-  self.clients.claim();
 });
 
-// Fetch Event: Cache-First for static/local assets, Network-First for others
-self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-
+self.addEventListener('fetch', event => {
   if (event.request.method !== 'GET') return;
 
-  const isLocalAsset = url.origin === self.location.origin;
-  const isKnownExternal = EXTERNAL_ASSETS.some(a => event.request.url.startsWith(a.split('?')[0]));
+  const url = new URL(event.request.url);
+  const isLocal = url.origin === self.location.origin;
 
-  if (isLocalAsset || isKnownExternal) {
+  // 1. HTML Navigations (e.g. launching PWA, hitting refresh) -> NETWORK FIRST
+  if (event.request.mode === 'navigate') {
     event.respondWith(
-      caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-        if (cached) return cached;
-        // Not in cache — fetch and store
-        return fetch(event.request).then((networkResponse) => {
-          if (networkResponse && networkResponse.ok) {
-            caches.open(CACHE_NAME).then(cache =>
-              cache.put(event.request, networkResponse.clone())
-            );
+      fetch(event.request)
+        .then(response => {
+          // Cache the fresh HTML
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          return response;
+        })
+        .catch(() => {
+          // Offline fallback: match cache ignoring query params like ?source=pwa
+          return caches.match(event.request, { ignoreSearch: true })
+            .then(cached => cached || caches.match('./index.html', { ignoreSearch: true }));
+        })
+    );
+  }
+  // 2. Local Assets & Fonts -> CACHE FIRST
+  else if (isLocal || url.hostname.includes('fonts') || url.hostname.includes('fontawesome')) {
+    event.respondWith(
+      caches.match(event.request, { ignoreSearch: true }).then(cached => {
+        return cached || fetch(event.request).then(response => {
+          if (response.ok || response.type === 'opaque') {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
           }
-          return networkResponse;
-        }).catch(() => {
-          // Fallback for navigation requests (ignoring search params like ?source=pwa)
-          if (event.request.mode === 'navigate') {
-            return caches.match('./index.html', { ignoreSearch: true });
-          }
-        });
+          return response;
+        }).catch(err => console.error('SW Asset Fetch failed:', err));
       })
     );
-  } else {
-    // Network-First for all other requests
-    event.respondWith(
-      fetch(event.request).catch(() => caches.match(event.request))
-    );
+  }
+  // 3. Analytics, Ads, External APIs -> NETWORK ONLY
+  else {
+    event.respondWith(fetch(event.request).catch(() => { }));
   }
 });

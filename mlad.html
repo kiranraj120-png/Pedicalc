@@ -15,7 +15,72 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Pediatric MLAD &amp; Caudal Calculator</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#059669">
+  <script>
+    (function () {
+      document.documentElement.classList.add('theme-preload');
+      var saved = localStorage.getItem('darkMode');
+      var useDark = saved === 'true' || (saved === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark-mode', useDark);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', useDark ? '#0c0a09' : '#059669');
+    })();
+  </script>
+
+  <title>Pediatric Caudal (Armitage) &amp; MLAD Local Anesthetic Calculator | PediCalc</title>
+  <meta name="description"
+    content="Calculate pediatric caudal block volumes using the Armitage formula and Minimum Local Anesthetic Dose (MLAD) for ropivacaine, bupivacaine, and lidocaine with built-in toxicity limits.">
+  <meta name="keywords"
+    content="pediatric caudal calculator, Armitage formula, MLAD calculator, pediatric regional anesthesia, ropivacaine caudal dose, bupivacaine max dose, PediCalc">
+  <meta name="author" content="Dr. Kiranraj">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://pedicalc.pages.dev/mlad.html" />
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Pediatric Caudal (Armitage) & MLAD Calculator | PediCalc">
+  <meta property="og:description"
+    content="Calculate pediatric caudal block volumes (Armitage formula) and MLAD doses for regional anesthesia with max safe dose checks.">
+  <meta property="og:site_name" content="PediCalc - Pediatric Anesthesia Calculator">
+  <meta property="og:image" content="https://pedicalc.pages.dev/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="PediCalc Pediatric MLAD & Caudal Calculator Icon">
+  <meta property="og:url" content="https://pedicalc.pages.dev/mlad.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pediatric Caudal (Armitage) & MLAD Calculator | PediCalc">
+  <meta name="twitter:description"
+    content="Calculate pediatric caudal block volumes (Armitage formula) and MLAD doses for regional anesthesia with max safe dose checks.">
+  <meta name="twitter:image" content="https://pedicalc.pages.dev/icon-512.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "@id": "https://pedicalc.pages.dev/mlad.html",
+          "name": "Pediatric Caudal (Armitage) & MLAD Local Anesthetic Calculator",
+          "description": "Pediatric regional anesthesia calculator for Armitage caudal block volumes and MLAD dosing with maximum safe dose alerts.",
+          "lastReviewed": "2026-12-18",
+          "specialty": [
+            { "@type": "MedicalSpecialty", "name": "Anesthesia" },
+            { "@type": "MedicalSpecialty", "name": "Pediatrics" }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "PediCalc", "item": "https://pedicalc.pages.dev/" },
+            { "@type": "ListItem", "position": 2, "name": "MLAD & Caudal Calculator", "item": "https://pedicalc.pages.dev/mlad.html" }
+          ]
+        }
+      ]
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,128 +91,9 @@
 
   <style>
     :root {
-      /* Primary Accent: Calm, Professional Green */
-      --primary-accent: #059669;
-      /* Emerald 600 */
-      --primary-accent-dark: #065f46;
-      /* Emerald 800 */
-      --primary-accent-light: rgba(5, 150, 105, 0.1);
-      /* Emerald 600 w/ 10% alpha */
-
-      /* Neutrals: Warm, "Classy" Stone Grays */
-      --bg-primary: #f5f5f4;
-      /* Stone 100 (Warmer than Slate 50) */
-      --bg-secondary: #ffffff;
-      /* White */
-      --bg-card: #ffffff;
-      /* White */
-
-      --text-primary: #292524;
-      /* Stone 800 (Softer than pure black) */
-      --text-secondary: #57534e;
-      /* Stone 600 */
-      --text-tertiary: #78716c;
-      /* Stone 500 */
-
-      --border-color: #e7e5e4;
-      /* Stone 200 */
-
-      /* Standard Shadows (can remain the same) */
-      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-      --shadow-hover: var(--shadow-lg);
-
-      /* Glass/Sticky Backgrounds */
-      --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-border: rgba(231, 229, 228, 0.7);
-      /* Stone 200 w/ alpha */
-
-      /* --- Updated Drug Category Colors (More Cohesive) --- */
-      --induction: #0ea5e9;
-      /* Sky 500 */
-      --muscle-relaxant: #f59e0b;
-      /* Amber 500 */
-      --analgesic: #059669;
-      /* Emerald 600 (Matches Primary) */
-      --adjunct: #8b5cf6;
-      /* Violet 500 */
-      --reversal: #ef4444;
-      /* Red 500 */
-      --emergency: #f97316;
-      /* Orange 500 (High Alert) */
-      --steroid: #14b8a6;
-      /* Teal 500 */
-      --antiemetic: #84cc16;
-      /* Lime 500 */
-      --local-anesthetic: #f43f5e;
-      /* Rose 500 */
-      --infusion: #06b6d4;
-      /* Cyan 500 */
-      --antibiotic: #78716c;
-      /* Stone 500 (Matches Tertiary Text) */
-
-      /* Semantic Alerts */
-      --caution-color: #f59e0b;
-      /* Amber 500 */
-      --reset-color: #ef4444;
-      /* Red 500 */
-
       --radius-card: 12px;
       --radius-input: 8px;
       --radius-tab: 8px;
-
-      --anim-bezier: cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    body.dark-mode {
-      /* Primary Accent: Lighter green for dark BG */
-      --primary-accent: #34d399;
-      /* Emerald 400 */
-      --primary-accent-dark: #10b981;
-      /* Emerald 500 */
-      --primary-accent-light: rgba(52, 211, 153, 0.1);
-      /* Emerald 400 w/ 10% alpha */
-
-      /* Neutrals: Warm, Dark Stone */
-      --bg-primary: #1c1917;
-      /* Stone 900 */
-      --bg-secondary: #292524;
-      /* Stone 800 (Card Color) */
-      --bg-card: #292524;
-      /* Stone 800 */
-
-      --text-primary: #f5f5f4;
-      /* Stone 100 */
-      --text-secondary: #a8a29e;
-      /* Stone 400 */
-      --text-tertiary: #78716c;
-      /* Stone 500 */
-
-      --border-color: #44403c;
-      /* Stone 700 */
-
-      /* Shadows (darkened for dark mode) */
-      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
-      --shadow-hover: var(--shadow-lg);
-
-      /* Glass/Sticky Backgrounds */
-      --glass-bg: rgba(41, 37, 36, 0.85);
-      /* Stone 800 w/ alpha */
-      --glass-border: rgba(68, 64, 60, 0.7);
-      /* Stone 700 w/ alpha */
-
-      /* Drug colors are the same, they pop nicely on this dark background */
-
-      /* Semantic Alerts (Lighter for dark BG) */
-      --caution-color: #fcd34d;
-      /* Amber 300 */
-      --reset-color: #f87171;
-      /* Red 400 */
-      --emergency: #fbbf24;
-      /* Amber 400 */
     }
 
     * {
@@ -163,11 +109,11 @@
 
     body {
       font-family: 'Manrope', sans-serif;
-      background: var(--bg-primary);
+      background-color: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.7;
       font-size: 14px;
-      transition: background-color 0.4s var(--anim-bezier), color 0.4s var(--anim-bezier), font-size 0.3s var(--anim-bezier);
+      transition: background-color 0.25s var(--anim-bezier), color 0.25s var(--anim-bezier), font-size 0.2s var(--anim-bezier);
       user-select: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -359,13 +305,15 @@
     }
 
     .section {
-      background: var(--bg-card);
+      background: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       padding: 15px;
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-md);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow), var(--glass-specular);
       margin-bottom: 15px;
-      transition: box-shadow .3s var(--anim-bezier), transform 0.3s var(--anim-bezier);
-      border: 1px solid var(--border-color);
+      transition: box-shadow .2s var(--anim-bezier), border-color .2s var(--anim-bezier);
+      border: 1px solid var(--glass-border);
     }
 
     .section:hover {
@@ -452,19 +400,15 @@
     .input-field input,
     .input-field select {
       width: 100%;
-      padding: 10px 12px;
-      border: 2px solid var(--border-color);
+      height: 44px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
       border-radius: var(--radius-input);
-      font-size: .9em;
-      background: var(--bg-primary);
+      font-size: 0.95rem;
+      background: var(--input-bg);
       color: var(--text-primary);
-      transition: border-color .3s var(--anim-bezier), box-shadow .3s var(--anim-bezier);
+      transition: border-color .2s var(--anim-bezier), box-shadow .2s var(--anim-bezier), background-color .2s var(--anim-bezier);
       appearance: none;
-    }
-
-    /* NEW: Height for input to match button */
-    .input-field input {
-      height: 40px;
     }
 
     .input-field input:focus,
@@ -472,6 +416,7 @@
       outline: none;
       border-color: var(--primary-accent);
       box-shadow: 0 0 0 3px var(--primary-accent-light);
+      background: var(--bg-card);
     }
 
     .input-field select {
@@ -542,19 +487,19 @@
     }
 
     .calculator-card {
-      border-radius: var(--radius-card);
+      border-radius: 18px;
       padding: 15px;
+      border: 1px solid var(--glass-border);
       border-left: 6px solid var(--infusion);
-      background: var(--bg-secondary);
-      transition: all .35s var(--anim-bezier);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow);
+      background: var(--glass-surface);
+      transition: transform .18s var(--anim-bezier), box-shadow .18s var(--anim-bezier);
+      contain: layout style;
+      box-shadow: var(--shadow-md), var(--glass-specular);
     }
 
     .calculator-card:hover {
-      box-shadow: var(--shadow-hover);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
       transform: translateY(-3px);
-      background: var(--bg-card);
     }
 
     .calculator-title {
@@ -577,11 +522,12 @@
 
     /* Results */
     .calculation-result {
-      background: var(--bg-primary);
+      background: var(--glass-surface-subtle);
       padding: 10px;
       border-radius: var(--radius-input);
       margin-top: 12px;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
       /* Add transition for when halo is removed */
       transition: border-color 0.3s var(--anim-bezier), box-shadow 0.3s var(--anim-bezier);
     }
@@ -667,22 +613,25 @@
 
     /* --- NEW: Reset Button Style --- */
     .reset-btn {
-      background: var(--border-color);
+      background: var(--bg-secondary);
       color: var(--text-secondary);
-      border: none;
+      border: 1.5px solid var(--border-color);
       border-radius: var(--radius-input);
       padding: 0 12px;
       font-size: 0.9em;
       cursor: pointer;
-      height: 40px;
-      /* Match input height */
+      height: 44px;
+      width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
-      transition: all 0.3s var(--anim-bezier);
+      transition: all 0.2s var(--anim-bezier);
     }
 
     .reset-btn:hover {
-      background: var(--text-tertiary);
-      color: var(--bg-primary);
+      border-color: var(--primary-accent);
+      color: var(--primary-accent);
     }
 
     body.dark-mode .reset-btn {
@@ -862,11 +811,12 @@
 
     <div class="warning">
       <i class="fas fa-exclamation-triangle"></i> <strong>Disclaimer:</strong> This calculator is for educational and
-      reference purposes only, based on common pediatric anesthesia guidelines. **MLAD (Minimum Local Anesthetic Dose)**
+      reference purposes only, based on common pediatric anesthesia guidelines. <strong>MLAD (Minimum Local Anesthetic Dose)</strong>
       is a concept, not an absolute. Always verify calculations, use professional clinical judgment, and dose based on
       patient-specific factors.
     </div>
 
+    <main id="main-content">
     <section class="section">
       <h2><i class="fas fa-calculator"></i> Caudal Block (Armitage Formula)</h2>
       <div class="calculator-grid mlad-grid">
@@ -998,7 +948,7 @@
             level. The <strong>Minimum Effective Volume (mL/kg)</strong> is the key parameter. The Armitage formula
             (0.5, 1.0, 1.25 mL/kg) is the classic example.
             <br>
-            <em>&raquo; The calculator asks you to input this **Volume (mL/kg)**. It then calculates the total dose (mg)
+            <em>&raquo; The calculator asks you to input this <strong>Volume (mL/kg)</strong>. It then calculates the total dose (mg)
               and total volume (mL) required.</em>
           </p>
 
@@ -1007,7 +957,7 @@
             For peripheral nerve blocks or spinal anesthesia, the primary goal is to deliver a specific <strong>Minimum
               Effective Dose (mg/kg)</strong> to the nerve or CSF.
             <br>
-            <em>&raquo; The calculator asks you to input this **Dose (mg/kg)**. It then calculates the total dose (mg)
+            <em>&raquo; The calculator asks you to input this <strong>Dose (mg/kg)</strong>. It then calculates the total dose (mg)
               and the total volume (mL) needed to deliver that dose.</em>
           </p>
         </div>
@@ -1029,7 +979,7 @@
 
         <div class="calculator-card" style="border-left-color: var(--local-anesthetic);">
           <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i>
-            Bupivacaine (Max: 2.5 mg/kg)</div>
+            Bupivacaine (Max: 2 mg/kg)</div>
           <div class="reference-list">
             <div><strong>Caudal (Volume):</strong> 0.5 - 1.25 mL/kg (of 0.125%)</div>
             <div><strong>PNB (Dose):</strong> ~0.5 mg/kg</div>
@@ -1039,7 +989,7 @@
 
         <div class="calculator-card" style="border-left-color: var(--local-anesthetic);">
           <div class="reference-card-title" style="color: var(--local-anesthetic);"><i class="fas fa-capsules"></i>
-            Lidocaine (Max: 5 mg/kg)</div>
+            Lidocaine (Max: 4.5 mg/kg)</div>
           <div class="reference-list">
             <div><strong>Max Dose w/ Epi:</strong> 7 mg/kg</div>
             <div><strong>Caudal (Volume):</strong> 0.5 - 1.25 mL/kg (of 1%)</div>
@@ -1058,86 +1008,66 @@
             <li>
               <strong>StatPearls (NCBI): Pediatric Regional Anesthesia</strong><br>
               <a href="https://www.ncbi.nlm.nih.gov/books/NBK572106/"
-                target="_blank">https://www.ncbi.nlm.nih.gov/books/NBK572106/</a>
+                target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/books/NBK572106/</a>
             </li>
             <li>
               <strong>StatPearls (NCBI): Local Anesthetics in Children</strong><br>
               <a href="https://www.ncbi.nlm.nih.gov/books/NBK572090/"
-                target="_blank">https://www.ncbi.nlm.nih.gov/books/NBK572090/</a>
+                target="_blank" rel="noopener noreferrer">https://www.ncbi.nlm.nih.gov/books/NBK572090/</a>
             </li>
             <li>
               <strong>PMC (PubMed): A Practical Guideline for Daily Clinical Practice</strong><br>
               <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/"
-                target="_blank">https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/</a>
+                target="_blank" rel="noopener noreferrer">https://pmc.ncbi.nlm.nih.gov/articles/PMC12227213/</a>
             </li>
             <li>
               <strong>NYSORA: Pediatric Regional Anesthesia Review</strong><br>
               <a href="https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/"
-                target="_blank">https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/</a>
+                target="_blank" rel="noopener noreferrer">https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/</a>
             </li>
             <li>
               <strong>ASRA: Guidelines & Articles</strong><br>
-              <a href="httpsa://asra.com/guidelines-articles/guidelines"
-                target="_blank">https://asra.com/guidelines-articles/guidelines</a>
+              <a href="https://asra.com/guidelines-articles/guidelines"
+                target="_blank" rel="noopener noreferrer">https://asra.com/guidelines-articles/guidelines</a>
             </li>
           </ul>
         </div>
       </div>
     </section>
+    </main>
   </div>
 
   <footer>
-    <a href="https://t.me/utopiccc">Ⓡ︎2025 Dr. Kiranraj</a> | Pediatric MLAD & Caudal Calculator
+    <nav aria-label="PediCalc Tools" style="margin-bottom: 6px;">
+      <a href="index.html">Main Pediatric Calculator</a> |
+      <a href="calc.html">Infusion &amp; Dilution Calculator</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="llms.txt">AI Reference</a>
+    </nav>
+    <a href="https://t.me/utopiccc" target="_blank" rel="noopener noreferrer">&copy; 2026 Dr. Kiranraj</a> | Pediatric MLAD &amp; Caudal Calculator (v3.0)
   </footer>
 
+  <script src="shared-ui.js"></script>
+  <script src="pedicalc-formulas.js"></script>
   <script>
-    // --- Drug & Dose Database ---
-    const drugData = {
-      ropivacaine: {
-        maxDose_mg_kg: 3.0,
-        concentrations: [0.1, 0.2, 0.5, 0.75],
-        mlad: {
-          caudal_sacral: { type: 'volume', val: 0.5, unit: 'mL/kg' },
-          pnb: { type: 'dose', val: 0.56, unit: 'mg/kg' },
-          spinal: { type: 'dose', val: 0.8, unit: 'mg/kg' }
-        }
-      },
-      bupivacaine: {
-        maxDose_mg_kg: 2.5,
-        concentrations: [0.0625, 0.125, 0.25, 0.5],
-        mlad: {
-          caudal_sacral: { type: 'volume', val: 0.5, unit: 'mL/kg' },
-          pnb: { type: 'dose', val: 0.5, unit: 'mg/kg' },
-          spinal: { type: 'dose', val: 1.0, unit: 'mg/kg' }
-        }
-      },
-      lidocaine: {
-        maxDose_mg_kg: 5.0, // Plain. Use 7.0 with epinephrine.
-        concentrations: [0.5, 1.0, 1.5, 2.0],
-        mlad: {
-          caudal_sacral: { type: 'volume', val: 0.5, unit: 'mL/kg' },
-          pnb: { type: 'dose', val: 1.5, unit: 'mg/kg' },
-          spinal: { type: 'dose', val: 1.5, unit: 'mg/kg' }
-        }
-      }
-    };
+    const drugData = mladDrugData;
 
     // --- Armitage Calculator Function ---
     function calculateArmitage() {
       const weight = parseFloat(document.getElementById('armitage-weight').value);
       const volume_ml_kg = parseFloat(document.getElementById('armitage-level').value);
 
-      // MODIFIED: Parse drug and concentration from value
-      const concValue = document.getElementById('armitage-conc').value; // e.g., "bupivacaine-0.125"
-      const [drugName, concPerc] = concValue.split('-'); // ["bupivacaine", "0.125"]
-      const concMgMl = parseFloat(concPerc) * 10;
+      const concValue = document.getElementById('armitage-conc').value;
+      const [drugName, concPercStr] = concValue.split('-');
+      const concPerc = parseFloat(concPercStr);
 
       const volEl = document.getElementById('armitage-volume-ml');
       const doseEl = document.getElementById('armitage-dose-mg');
       const noteEl = document.getElementById('armitage-note');
       const resultBox = document.getElementById('armitage-results');
 
-      if (!weight || weight <= 0) {
+      const res = computeArmitage(weight, volume_ml_kg, drugName, concPerc);
+      if (!res.valid) {
         volEl.textContent = '-- mL';
         doseEl.textContent = '-- mg';
         noteEl.textContent = 'Enter weight';
@@ -1146,27 +1076,18 @@
         return;
       }
 
-      const total_ml = weight * volume_ml_kg;
-      const total_mg = total_ml * concMgMl;
-
-      // --- Toxicity Check ---
-      const drugInfo = drugData[drugName];
-      const max_mg_kg = drugInfo.maxDose_mg_kg;
-      const max_mg = max_mg_kg * weight;
-
-      if (total_mg > max_mg) {
+      if (res.isToxic) {
         resultBox.classList.add('toxic-dose-warning');
         noteEl.classList.add('toxic-note');
-        noteEl.textContent = `WARNING! Dose exceeds max safe ${max_mg.toFixed(1)} mg!`;
+        noteEl.textContent = `WARNING! Dose exceeds max safe ${res.maxMg.toFixed(1)} mg!`;
       } else {
         resultBox.classList.remove('toxic-dose-warning');
         noteEl.classList.remove('toxic-note');
-        noteEl.textContent = `Based on ${volume_ml_kg} mL/kg. Max: ${max_mg.toFixed(1)} mg.`;
+        noteEl.textContent = `Based on ${volume_ml_kg} mL/kg. Max: ${res.maxMg.toFixed(1)} mg.`;
       }
-      // --- End of Toxicity Check ---
 
-      volEl.textContent = `${total_ml.toFixed(2)} mL`;
-      doseEl.textContent = `${total_mg.toFixed(2)} mg`;
+      volEl.textContent = `${res.totalMl.toFixed(2)} mL`;
+      doseEl.textContent = `${res.totalMg.toFixed(2)} mg`;
     }
 
     // --- MLAD Calculator Function (Advanced) ---
@@ -1180,15 +1101,15 @@
       const mladMgEl = document.getElementById('mlad-dose-mg');
       const mladMlEl = document.getElementById('mlad-volume-ml');
       const mladNoteEl = document.getElementById('mlad-note');
-      const mladResultBox = document.getElementById('mlad-results'); // Get result box
+      const mladResultBox = document.getElementById('mlad-results');
 
       const maxMgEl = document.getElementById('max-dose-mg');
       const maxMlEl = document.getElementById('max-dose-volume-ml');
       const maxNoteEl = document.getElementById('max-dose-note');
       const formulaEl = document.getElementById('formula-display');
 
-      // Clear fields if no weight or param
-      if (!weight || weight <= 0 || !dosingParamValue || dosingParamValue <= 0 || !concPerc) {
+      const res = computeMLAD(weight, procedure, drug, concPerc, dosingParamValue);
+      if (!res.valid) {
         mladMgEl.textContent = '-- mg';
         mladMlEl.textContent = '-- mL';
         mladNoteEl.textContent = 'Enter valid weight, parameter, and concentration';
@@ -1196,73 +1117,51 @@
         maxMlEl.textContent = '-- mL';
         maxNoteEl.textContent = '';
         formulaEl.innerHTML = '<div>Enter all values to see the formulas.</div>';
-        mladResultBox.classList.remove('toxic-dose-warning'); // Clear warning
+        mladResultBox.classList.remove('toxic-dose-warning');
         mladNoteEl.classList.remove('toxic-note');
         return;
       }
 
-      const drugInfo = drugData[drug];
-      const mladInfo = drugInfo.mlad[procedure];
-      const concMgMl = concPerc * 10; // e.g., 0.25% = 2.5 mg/mL
-
-      let total_mg, total_ml, mlad_formula_html, mlad_note_text;
-      let max_mg, max_ml, max_formula_html, max_note_text;
-
-      // 1. Calculate MLAD based on dosing type
-      if (mladInfo.type === 'volume') {
-        const input_ml_kg = dosingParamValue;
-        total_ml = input_ml_kg * weight;
-        total_mg = total_ml * concMgMl;
-        mlad_note_text = `Based on your input of ${input_ml_kg} ${mladInfo.unit}`;
-        mlad_formula_html = `
-          <div><strong>Total Volume:</strong> ${input_ml_kg} mL/kg &times; ${weight} kg = <strong>${total_ml.toFixed(2)} mL</strong></div>
-          <div><strong>Total Dose:</strong> ${total_ml.toFixed(2)} mL &times; ${concMgMl} mg/mL = <strong>${total_mg.toFixed(2)} mg</strong></div>
+      const mlad_note_text = `Based on your input of ${dosingParamValue} ${res.unit}`;
+      const mlad_formula_html = res.type === 'volume'
+        ? `
+          <div><strong>Total Volume:</strong> ${dosingParamValue} mL/kg &times; ${weight} kg = <strong>${res.totalMl.toFixed(2)} mL</strong></div>
+          <div><strong>Total Dose:</strong> ${res.totalMl.toFixed(2)} mL &times; ${res.concMgMl} mg/mL = <strong>${res.totalMg.toFixed(2)} mg</strong></div>
+        `
+        : `
+          <div><strong>Total Dose:</strong> ${dosingParamValue} mg/kg &times; ${weight} kg = <strong>${res.totalMg.toFixed(2)} mg</strong></div>
+          <div><strong>Total Volume:</strong> ${res.totalMg.toFixed(2)} mg &divide; ${res.concMgMl} mg/mL = <strong>${res.totalMl.toFixed(2)} mL</strong></div>
         `;
-      } else { // type === 'dose'
-        const input_mg_kg = dosingParamValue;
-        total_mg = input_mg_kg * weight;
-        total_ml = total_mg / concMgMl;
-        mlad_note_text = `Based on your input of ${input_mg_kg} ${mladInfo.unit}`;
-        mlad_formula_html = `
-          <div><strong>Total Dose:</strong> ${input_mg_kg} mg/kg &times; ${weight} kg = <strong>${total_mg.toFixed(2)} mg</strong></div>
-          <div><strong>Total Volume:</strong> ${total_mg.toFixed(2)} mg &divide; ${concMgMl} mg/mL = <strong>${total_ml.toFixed(2)} mL</strong></div>
-        `;
-      }
 
-      // 2. Calculate Max Safe Dose
-      max_mg = drugInfo.maxDose_mg_kg * weight;
-      max_ml = max_mg / concMgMl;
-      max_note_text = `Based on ${drugInfo.maxDose_mg_kg} mg/kg (plain).`;
-      if (drug === 'lidocaine') max_note_text = `Based on 5 mg/kg (Plain) or 7 mg/kg (w/ Epi).`;
+      const max_note_text = drug === 'lidocaine'
+        ? 'Based on 4.5 mg/kg (Plain) or 7 mg/kg (w/ Epi).'
+        : `Based on ${res.maxDose_mg_kg} mg/kg (plain).`;
 
-      max_formula_html = `
+      const max_formula_html = `
         <div style="margin-top: 10px; border-top: 1px dotted var(--border-color); padding-top: 10px;">
-          <div><strong>Max Dose (Plain):</strong> ${drugInfo.maxDose_mg_kg} mg/kg &times; ${weight} kg = <strong>${max_mg.toFixed(2)} mg</strong></div>
-          <div><strong>Max Volume (Plain):</strong> ${max_mg.toFixed(2)} mg &divide; ${concMgMl} mg/mL = <strong>${max_ml.toFixed(2)} mL</strong></div>
+          <div><strong>Max Dose (Plain):</strong> ${res.maxDose_mg_kg} mg/kg &times; ${weight} kg = <strong>${res.maxMg.toFixed(2)} mg</strong></div>
+          <div><strong>Max Volume (Plain):</strong> ${res.maxMg.toFixed(2)} mg &divide; ${res.concMgMl} mg/mL = <strong>${res.maxMl.toFixed(2)} mL</strong></div>
         </div>
       `;
 
-      // 3. Update UI
-      mladMgEl.textContent = `${total_mg.toFixed(2)} mg`;
-      mladMlEl.textContent = `${total_ml.toFixed(2)} mL`;
+      mladMgEl.textContent = `${res.totalMg.toFixed(2)} mg`;
+      mladMlEl.textContent = `${res.totalMl.toFixed(2)} mL`;
 
-      maxMgEl.textContent = `${max_mg.toFixed(2)} mg`;
-      maxMlEl.textContent = `${max_ml.toFixed(2)} mL`;
+      maxMgEl.textContent = `${res.maxMg.toFixed(2)} mg`;
+      maxMlEl.textContent = `${res.maxMl.toFixed(2)} mL`;
       maxNoteEl.textContent = max_note_text;
 
       formulaEl.innerHTML = mlad_formula_html + max_formula_html;
 
-      // --- FIXED: Added Toxicity Check to this function ---
-      if (total_mg > max_mg) {
+      if (res.isToxic) {
         mladResultBox.classList.add('toxic-dose-warning');
         mladNoteEl.classList.add('toxic-note');
-        mladNoteEl.textContent = `WARNING! Dose exceeds max safe ${max_mg.toFixed(1)} mg!`;
+        mladNoteEl.textContent = `WARNING! Dose exceeds max safe ${res.maxMg.toFixed(1)} mg!`;
       } else {
         mladResultBox.classList.remove('toxic-dose-warning');
         mladNoteEl.classList.remove('toxic-note');
-        mladNoteEl.textContent = mlad_note_text; // Set back to normal note
+        mladNoteEl.textContent = mlad_note_text;
       }
-      // --- End of Toxicity Check ---
     }
 
     // --- Helper to update dynamic dosing parameter ---
@@ -1279,15 +1178,14 @@
         paramLabel.textContent = `Minimum Effective Volume (mL/kg)`;
         paramInput.value = mladInfo.val;
         paramInput.step = 0.1;
-      } else { // type === 'dose'
+      } else {
         paramLabel.textContent = `Minimum Effective Dose (mg/kg)`;
         paramInput.value = mladInfo.val;
         paramInput.step = 0.01;
       }
 
-      updateConcentrations(); // Chain update to concentrations
+      updateConcentrations();
     }
-
 
     // --- Helper to update concentration dropdown ---
     function updateConcentrations() {
@@ -1296,7 +1194,7 @@
       const drugInfo = drugData[drug];
       const select = document.getElementById('concentration-perc');
       const oldSelection = select.value;
-      select.innerHTML = ''; // Clear old options
+      select.innerHTML = '';
 
       let hasOldSelection = false;
 
@@ -1313,7 +1211,6 @@
         select.appendChild(option);
       });
 
-      // Auto-select common concentrations if the old one isn't present
       if (!hasOldSelection) {
         if ((procedure.includes('caudal') && drug === 'ropivacaine' && select.querySelector('[value="0.2"]'))) {
           select.value = 0.2;
@@ -1328,89 +1225,30 @@
         }
       }
 
-      // After updating, recalculate
       calculateMLAD();
     }
 
-
-    // --- Font Size Logic ---
-    const FONT_SIZE_STEPS_PX = [12, 13, 14, 15, 16]; // Base is 14px
-    let currentFontSizeIndex = 2; // Default index for 14px
-
-    function adjustFontSize(direction) {
-      const newIndex = currentFontSizeIndex + direction;
-      if (newIndex >= 0 && newIndex < FONT_SIZE_STEPS_PX.length) {
-        currentFontSizeIndex = newIndex;
-        applyFontSize();
-      }
-    }
-
-    function applyFontSize() {
-      const newSize = FONT_SIZE_STEPS_PX[currentFontSizeIndex];
-      document.body.style.fontSize = `${newSize}px`;
-      const defaultSize = FONT_SIZE_STEPS_PX[2]; // 14px
-      const percentage = Math.round((newSize / defaultSize) * 100);
-      document.getElementById('font-size-indicator').textContent = `${percentage}%`;
-      localStorage.setItem('fontSizeIndex', currentFontSizeIndex);
-    }
-
-    // --- Dark Mode Logic ---
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      localStorage.setItem('darkMode', isDark);
-      updateDarkModeButton();
-    }
-
-    function updateDarkModeButton() {
-      const isDark = document.body.classList.contains('dark-mode');
-      const icon = document.querySelector('.dark-mode-toggle i');
-      const text = document.querySelector('.dark-mode-toggle span');
-      if (isDark) {
-        icon.className = 'fas fa-sun';
-        text.textContent = 'Light Mode';
-      } else {
-        icon.className = 'fas fa-moon';
-        text.textContent = 'Dark Mode';
-      }
-    }
+    registerServiceWorker();
 
     // --- Initialization ---
     window.onload = function () {
-      // Dark mode logic
-      const savedDarkMode = localStorage.getItem('darkMode') === 'true';
-      if (savedDarkMode) {
-        document.body.classList.add('dark-mode');
-      }
-      updateDarkModeButton();
+      initDarkMode();
+      initFontSize();
 
-      // Font size logic
-      const savedFontSizeIndex = localStorage.getItem('fontSizeIndex');
-      if (savedFontSizeIndex !== null) {
-        currentFontSizeIndex = parseInt(savedFontSizeIndex, 10);
-        if (isNaN(currentFontSizeIndex) || currentFontSizeIndex < 0 || currentFontSizeIndex >= FONT_SIZE_STEPS_PX.length) {
-          currentFontSizeIndex = 2; // Reset if invalid
-        }
-      }
-      applyFontSize();
-
-      // MLAD Calculator logic
       document.getElementById('child-weight').addEventListener('input', calculateMLAD);
       document.getElementById('procedure-type').addEventListener('change', updateDosingParameter);
       document.getElementById('drug-type').addEventListener('change', updateDosingParameter);
       document.getElementById('dosing-param-value').addEventListener('input', calculateMLAD);
       document.getElementById('concentration-perc').addEventListener('change', calculateMLAD);
-      // NEW: Event listener for reset button
       document.getElementById('reset-param-btn').addEventListener('click', updateDosingParameter);
 
-      updateDosingParameter(); // Populate dropdowns and dynamic input on load
+      updateDosingParameter();
 
-      // Armitage Calculator logic
       document.getElementById('armitage-weight').addEventListener('input', calculateArmitage);
       document.getElementById('armitage-level').addEventListener('change', calculateArmitage);
       document.getElementById('armitage-conc').addEventListener('change', calculateArmitage);
 
-      calculateArmitage(); // Run once
+      calculateArmitage();
     };
   </script>
 </body>

@@ -1,14 +1,18 @@
-const CACHE_NAME = 'pedicalc-v7';
+const CACHE_NAME = 'pedicalc-v20';
 const ASSETS = [
   './',
   './index.html',
+  './index.css',
+  './app.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
   './calc.html',
   './mlad.html',
   './shared.css',
-  './html2pdf.bundle.min.js',
+  './shared-ui.js',
+  './pedicalc-data.js',
+  './pedicalc-formulas.js',
   './privacy.html'
 ];
 
@@ -20,7 +24,7 @@ self.addEventListener('install', event => {
       return Promise.allSettled(
         ASSETS.map(url =>
           fetch(url, { cache: 'reload' }).then(res => {
-            if (res.ok) cache.put(url, res);
+            if (res.ok) return cache.put(url, res);
           })
         )
       );
@@ -51,8 +55,10 @@ self.addEventListener('fetch', event => {
       fetch(event.request)
         .then(response => {
           // Cache the fresh HTML
-          const clone = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          }
           return response;
         })
         .catch(() => {
@@ -62,7 +68,24 @@ self.addEventListener('fetch', event => {
         })
     );
   }
-  // 2. Local Assets & Fonts -> CACHE FIRST
+  // 2. Same-origin code/styles/data -> NETWORK FIRST (prevents HTML vs CSS/JS version mismatch on refresh)
+  else if (isLocal && /\.(css|js|json|xml|txt)$/i.test(url.pathname)) {
+    event.respondWith(
+      fetch(event.request)
+        .then(response => {
+          if (response.ok) {
+            const clone = response.clone();
+            caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
+          }
+          return response;
+        })
+        .catch(() => {
+          return caches.match(event.request, { ignoreSearch: true })
+            .then(cached => cached || Response.error());
+        })
+    );
+  }
+  // 3. Local static media & external fonts -> CACHE FIRST
   else if (isLocal || url.hostname.includes('fonts') || url.hostname.includes('fontawesome')) {
     event.respondWith(
       caches.match(event.request, { ignoreSearch: true }).then(cached => {
@@ -72,12 +95,15 @@ self.addEventListener('fetch', event => {
             caches.open(CACHE_NAME).then(cache => cache.put(event.request, clone));
           }
           return response;
-        }).catch(err => console.error('SW Asset Fetch failed:', err));
+        }).catch(err => {
+          console.error('SW Asset Fetch failed:', err);
+          return Response.error();
+        });
       })
     );
   }
-  // 3. Analytics, Ads, External APIs -> NETWORK ONLY
+  // 4. Analytics, Ads, External APIs -> NETWORK ONLY
   else {
-    event.respondWith(fetch(event.request).catch(() => { }));
+    event.respondWith(fetch(event.request).catch(() => Response.error()));
   }
 });

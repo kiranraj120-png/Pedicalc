@@ -14,7 +14,72 @@
   </script>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Medical Infusion Rate Calculator</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <meta name="theme-color" content="#059669">
+  <script>
+    (function () {
+      document.documentElement.classList.add('theme-preload');
+      var saved = localStorage.getItem('darkMode');
+      var useDark = saved === 'true' || (saved === null && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.classList.toggle('dark-mode', useDark);
+      var meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', useDark ? '#0c0a09' : '#059669');
+    })();
+  </script>
+
+  <title>Pediatric Infusion Rate, Dose Rate &amp; Dilution Calculator | PediCalc</title>
+  <meta name="description"
+    content="Free medical infusion rate calculator for IV drips (mL/hr & gtts/min), weight-based drug infusion rates (mcg/kg/min, mg/kg/hr), infusion duration, and serial dilution calculations.">
+  <meta name="keywords"
+    content="infusion rate calculator, pediatric IV drip calculator, gtts per min, mcg kg min calculator, drug dilution calculator, syringe pump rate, PediCalc">
+  <meta name="author" content="Dr. Kiranraj">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://pedicalc.pages.dev/calc.html" />
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Pediatric Infusion Rate & Dilution Calculator | PediCalc">
+  <meta property="og:description"
+    content="Calculate IV infusion rates, weight-based syringe pump rates, infusion durations, and drug dilutions instantly.">
+  <meta property="og:site_name" content="PediCalc - Pediatric Anesthesia Calculator">
+  <meta property="og:image" content="https://pedicalc.pages.dev/icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="PediCalc Pediatric Infusion Rate Calculator Icon">
+  <meta property="og:url" content="https://pedicalc.pages.dev/calc.html">
+
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Pediatric Infusion Rate & Dilution Calculator | PediCalc">
+  <meta name="twitter:description"
+    content="Calculate IV infusion rates, weight-based syringe pump rates, infusion durations, and drug dilutions instantly.">
+  <meta name="twitter:image" content="https://pedicalc.pages.dev/icon-512.png">
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "MedicalWebPage",
+          "@id": "https://pedicalc.pages.dev/calc.html",
+          "name": "Pediatric Infusion Rate, Dose Rate & Dilution Calculator",
+          "description": "Free medical infusion rate calculator for IV drip rates, weight-based dose rates, infusion duration, and dilution calculations.",
+          "lastReviewed": "2026-12-18",
+          "specialty": [
+            { "@type": "MedicalSpecialty", "name": "Anesthesia" },
+            { "@type": "MedicalSpecialty", "name": "Pediatrics" }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            { "@type": "ListItem", "position": 1, "name": "PediCalc", "item": "https://pedicalc.pages.dev/" },
+            { "@type": "ListItem", "position": 2, "name": "Infusion & Dilution Calculator", "item": "https://pedicalc.pages.dev/calc.html" }
+          ]
+        }
+      ]
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,128 +90,9 @@
 
   <style>
     :root {
-      /* Primary Accent: Calm, Professional Green */
-      --primary-accent: #059669;
-      /* Emerald 600 */
-      --primary-accent-dark: #065f46;
-      /* Emerald 800 */
-      --primary-accent-light: rgba(5, 150, 105, 0.1);
-      /* Emerald 600 w/ 10% alpha */
-
-      /* Neutrals: Warm, "Classy" Stone Grays */
-      --bg-primary: #f5f5f4;
-      /* Stone 100 (Warmer than Slate 50) */
-      --bg-secondary: #ffffff;
-      /* White */
-      --bg-card: #ffffff;
-      /* White */
-
-      --text-primary: #292524;
-      /* Stone 800 (Softer than pure black) */
-      --text-secondary: #57534e;
-      /* Stone 600 */
-      --text-tertiary: #78716c;
-      /* Stone 500 */
-
-      --border-color: #e7e5e4;
-      /* Stone 200 */
-
-      /* Standard Shadows (can remain the same) */
-      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
-      --shadow-hover: var(--shadow-lg);
-
-      /* Glass/Sticky Backgrounds */
-      --glass-bg: rgba(255, 255, 255, 0.85);
-      --glass-border: rgba(231, 229, 228, 0.7);
-      /* Stone 200 w/ alpha */
-
-      /* --- Updated Drug Category Colors (More Cohesive) --- */
-      --induction: #0ea5e9;
-      /* Sky 500 */
-      --muscle-relaxant: #f59e0b;
-      /* Amber 500 */
-      --analgesic: #059669;
-      /* Emerald 600 (Matches Primary) */
-      --adjunct: #8b5cf6;
-      /* Violet 500 */
-      --reversal: #ef4444;
-      /* Red 500 (Alert) */
-      --emergency: #f97316;
-      /* Orange 500 (High Alert) */
-      --steroid: #14b8a6;
-      /* Teal 500 */
-      --antiemetic: #84cc16;
-      /* Lime 500 */
-      --local-anesthetic: #f43f5e;
-      /* Rose 500 */
-      --infusion: #06b6d4;
-      /* Cyan 500 */
-      --antibiotic: #78716c;
-      /* Stone 500 (Matches Tertiary Text) */
-
-      /* Semantic Alerts */
-      --caution-color: #f59e0b;
-      /* Amber 500 */
-      --reset-color: #ef4444;
-      /* Red 500 */
-
       --radius-card: 12px;
       --radius-input: 8px;
       --radius-tab: 8px;
-
-      --anim-bezier: cubic-bezier(0.4, 0, 0.2, 1);
-    }
-
-    body.dark-mode {
-      /* Primary Accent: Lighter green for dark BG */
-      --primary-accent: #34d399;
-      /* Emerald 400 */
-      --primary-accent-dark: #10b981;
-      /* Emerald 500 */
-      --primary-accent-light: rgba(52, 211, 153, 0.1);
-      /* Emerald 400 w/ 10% alpha */
-
-      /* Neutrals: Warm, Dark Stone */
-      --bg-primary: #1c1917;
-      /* Stone 900 */
-      --bg-secondary: #292524;
-      /* Stone 800 (Card Color) */
-      --bg-card: #292524;
-      /* Stone 800 */
-
-      --text-primary: #f5f5f4;
-      /* Stone 100 */
-      --text-secondary: #a8a29e;
-      /* Stone 400 */
-      --text-tertiary: #78716c;
-      /* Stone 500 */
-
-      --border-color: #44403c;
-      /* Stone 700 */
-
-      /* Shadows (darkened for dark mode) */
-      --shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.3), 0 1px 2px -1px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -2px rgba(0, 0, 0, 0.3);
-      --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
-      --shadow-hover: var(--shadow-lg);
-
-      /* Glass/Sticky Backgrounds */
-      --glass-bg: rgba(41, 37, 36, 0.85);
-      /* Stone 800 w/ alpha */
-      --glass-border: rgba(68, 64, 60, 0.7);
-      /* Stone 700 w/ alpha */
-
-      /* Drug colors are the same, they pop nicely on this dark background */
-
-      /* Semantic Alerts (Lighter for dark BG) */
-      --caution-color: #fcd34d;
-      /* Amber 300 */
-      --reset-color: #f87171;
-      /* Red 400 */
-      --emergency: #fbbf24;
-      /* Amber 400 */
     }
 
     * {
@@ -164,13 +110,13 @@
     body {
       font-family: 'Manrope', sans-serif;
       /* Unified font */
-      background: var(--bg-primary);
+      background-color: var(--bg-primary);
       color: var(--text-primary);
       line-height: 1.7;
       /* MODIFIED: Increased for readability */
       font-size: 14px;
       /* MODIFIED: Was 0.9rem */
-      transition: background-color 0.4s var(--anim-bezier), color 0.4s var(--anim-bezier), font-size 0.3s var(--anim-bezier);
+      transition: background-color 0.25s var(--anim-bezier), color 0.25s var(--anim-bezier), font-size 0.2s var(--anim-bezier);
       user-select: none;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
@@ -394,13 +340,15 @@
     }
 
     .section {
-      background: var(--bg-card);
+      background: var(--glass-surface);
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
       padding: 15px;
-      border-radius: var(--radius-card);
-      box-shadow: var(--shadow-md);
+      border-radius: 20px;
+      box-shadow: var(--glass-shadow), var(--glass-specular);
       margin-bottom: 15px;
-      transition: box-shadow .3s var(--anim-bezier), transform 0.3s var(--anim-bezier);
-      border: 1px solid var(--border-color);
+      transition: box-shadow .2s var(--anim-bezier), border-color .2s var(--anim-bezier);
+      border: 1px solid var(--glass-border);
     }
 
     .section:hover {
@@ -467,15 +415,15 @@
     .input-field input,
     .input-field select {
       width: 100%;
-      padding: 10px 12px;
-      border: 2px solid var(--border-color);
+      height: 44px;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border-color);
       border-radius: var(--radius-input);
-      font-size: .9em;
-      background: var(--bg-primary);
+      font-size: 0.95rem;
+      background: var(--input-bg);
       color: var(--text-primary);
-      transition: border-color .3s var(--anim-bezier), box-shadow .3s var(--anim-bezier);
+      transition: border-color .2s var(--anim-bezier), box-shadow .2s var(--anim-bezier), background-color .2s var(--anim-bezier);
       appearance: none;
-      /* For select consistency */
     }
 
     .input-field input:focus,
@@ -483,6 +431,7 @@
       outline: none;
       border-color: var(--primary-accent);
       box-shadow: 0 0 0 3px var(--primary-accent-light);
+      background: var(--bg-card);
     }
 
     /* Make select dropdown arrows visible */
@@ -544,19 +493,19 @@
     }
 
     .calculator-card {
-      border-radius: var(--radius-card);
+      border-radius: 18px;
       padding: 15px;
+      border: 1px solid var(--glass-border);
       border-left: 6px solid var(--infusion);
-      background: var(--bg-secondary);
-      transition: all .35s var(--anim-bezier);
-      border: 1px solid var(--border-color);
-      box-shadow: var(--shadow);
+      background: var(--glass-surface);
+      transition: transform .18s var(--anim-bezier), box-shadow .18s var(--anim-bezier);
+      contain: layout style;
+      box-shadow: var(--shadow-md), var(--glass-specular);
     }
 
     .calculator-card:hover {
-      box-shadow: var(--shadow-hover);
+      box-shadow: var(--glass-shadow), var(--glass-specular);
       transform: translateY(-3px);
-      background: var(--bg-card);
     }
 
     .calculator-title {
@@ -600,12 +549,13 @@
 
     /* Results */
     .calculation-result {
-      background: var(--bg-primary);
-      /* Use primary bg for contrast */
+      background: var(--glass-surface-subtle);
+      /* Use subtle glass for contrast */
       padding: 10px;
       border-radius: var(--radius-input);
       margin-top: 12px;
-      border: 1px solid var(--border-color);
+      border: 1px solid var(--glass-border);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
     }
 
     .result-value {
@@ -765,6 +715,7 @@
       disclaim all liability for damages arising from the use of this tool.
     </div>
 
+    <main id="main-content">
     <section class="section">
       <h2><i class="fas fa-syringe"></i> Infusion Rate Calculators</h2>
       <div class="info-box">
@@ -1001,61 +952,23 @@
         </div>
       </div>
     </section>
+    </main>
   </div>
 
   <footer>
-    <a href="https://t.me/utopiccc">Ⓡ︎2025 Dr. Kiranraj</a> | Medical Infusion Rate Calculator
+    <nav aria-label="PediCalc Tools" style="margin-bottom: 6px;">
+      <a href="index.html">Main Pediatric Calculator</a> |
+      <a href="mlad.html">Caudal &amp; MLAD Calculator</a> |
+      <a href="privacy.html">Privacy Policy</a> |
+      <a href="llms.txt">AI Reference</a>
+    </nav>
+    <a href="https://t.me/utopiccc" target="_blank" rel="noopener noreferrer">&copy; 2026 Dr. Kiranraj</a> | Medical Infusion Rate Calculator (v3.0)
   </footer>
 
+  <script src="shared-ui.js"></script>
+  <script src="pedicalc-formulas.js"></script>
   <script>
-    // --- Font Size Logic (from Mod.html) ---
-    const FONT_SIZE_STEPS_PX = [12, 13, 14, 15, 16]; // Base is 14px
-    let currentFontSizeIndex = 2; // Default index for 14px
-
-    function adjustFontSize(direction) {
-      const newIndex = currentFontSizeIndex + direction;
-      // Clamp index within bounds
-      if (newIndex >= 0 && newIndex < FONT_SIZE_STEPS_PX.length) {
-        currentFontSizeIndex = newIndex;
-        applyFontSize();
-      }
-    }
-
-    function applyFontSize() {
-      const newSize = FONT_SIZE_STEPS_PX[currentFontSizeIndex];
-      document.body.style.fontSize = `${newSize}px`;
-
-      // Update indicator
-      const defaultSize = FONT_SIZE_STEPS_PX[2]; // 14px
-      const percentage = Math.round((newSize / defaultSize) * 100);
-      document.getElementById('font-size-indicator').textContent = `${percentage}%`;
-
-      // Save preference
-      localStorage.setItem('fontSizeIndex', currentFontSizeIndex);
-    }
-
-    // --- Dark Mode Logic (from Mod.html) ---
-    function toggleDarkMode() {
-      document.body.classList.toggle('dark-mode');
-      const isDark = document.body.classList.contains('dark-mode');
-      localStorage.setItem('darkMode', isDark);
-      updateDarkModeButton();
-    }
-
-    function updateDarkModeButton() {
-      const isDark = document.body.classList.contains('dark-mode');
-      const icon = document.querySelector('.dark-mode-toggle i');
-      const text = document.querySelector('.dark-mode-toggle span');
-      if (isDark) {
-        icon.className = 'fas fa-sun';
-        text.textContent = 'Light Mode';
-      } else {
-        icon.className = 'fas fa-moon';
-        text.textContent = 'Dark Mode';
-      }
-    }
-
-    // --- Original Calculator Logic (from Inf.html) ---
+    // --- Calculator Logic ---
 
     // Rate Calculator (mL/hr & gtts/min)
     function calculateRate() {
@@ -1064,197 +977,58 @@
       const timeMinutes = parseFloat(document.getElementById('time-minutes').value) || 0;
 
       const dropFactorSelect = document.getElementById('drop-factor');
-      let dropFactor;
+      const dropFactor = dropFactorSelect.value === 'custom'
+        ? parseFloat(document.getElementById('custom-drop-factor').value)
+        : parseFloat(dropFactorSelect.value);
 
-      if (dropFactorSelect.value === 'custom') {
-        dropFactor = parseFloat(document.getElementById('custom-drop-factor').value);
-      } else {
-        dropFactor = parseFloat(dropFactorSelect.value);
-      }
-
-      if (!totalVolume || totalVolume <= 0) {
+      const res = computeInfusionRate(totalVolume, timeHours, timeMinutes, dropFactor);
+      if (!res.valid) {
         document.getElementById('rate-result').textContent = '--';
         document.getElementById('drip-result').textContent = '--';
-        document.getElementById('rate-note').textContent = 'Enter valid volume';
+        document.getElementById('rate-note').textContent = res.note;
         return;
       }
 
-      const totalTimeHours = timeHours + (timeMinutes / 60);
-
-      if (totalTimeHours <= 0) {
-        document.getElementById('rate-result').textContent = '--';
-        document.getElementById('drip-result').textContent = '--';
-        document.getElementById('rate-note').textContent = 'Enter valid time';
-        return;
-      }
-
-      // Calculate infusion rate (mL/hr)
-      const infusionRate = totalVolume / totalTimeHours;
-
-      // Calculate drip rate (gtts/min)
-      const dripRate = (totalVolume * dropFactor) / (totalTimeHours * 60);
-
-      document.getElementById('rate-result').textContent = `${infusionRate.toFixed(1)} mL/hr`;
-      document.getElementById('drip-result').textContent = `${dripRate.toFixed(1)} gtts/min`;
-
-      let note = '';
-      if (dropFactor === 60) {
-        note = 'Microdrip set: mL/hr = gtts/min';
-      } else if (infusionRate > 150) {
-        note = 'High flow rate - consider pump limits';
-      } else if (infusionRate < 5) {
-        note = 'Low flow rate - use syringe pump';
-      }
-
-      document.getElementById('rate-note').textContent = note;
+      document.getElementById('rate-result').textContent = `${res.infusionRate.toFixed(1)} mL/hr`;
+      document.getElementById('drip-result').textContent = `${res.dripRate.toFixed(1)} gtts/min`;
+      document.getElementById('rate-note').textContent = res.note;
     }
 
     // Dose-Based Rate Calculator
     function calculateDoseRate() {
-      const desiredDose = parseFloat(document.getElementById('desired-dose').value);
-      const doseUnit = document.getElementById('dose-unit').value;
-      const patientWeight = parseFloat(document.getElementById('patient-weight').value);
-      const medAmount = parseFloat(document.getElementById('med-amount').value);
-      const medUnit = document.getElementById('med-unit').value;
-      const medVolume = parseFloat(document.getElementById('med-volume').value);
+      const res = computeDoseBasedRate({
+        desiredDose: parseFloat(document.getElementById('desired-dose').value),
+        doseUnit: document.getElementById('dose-unit').value,
+        patientWeight: parseFloat(document.getElementById('patient-weight').value),
+        medAmount: parseFloat(document.getElementById('med-amount').value),
+        medUnit: document.getElementById('med-unit').value,
+        medVolume: parseFloat(document.getElementById('med-volume').value)
+      });
 
-      if (!desiredDose || desiredDose <= 0 || !medAmount || medAmount <= 0 || !medVolume || medVolume <= 0) {
+      if (!res.valid) {
         document.getElementById('dose-rate-result').textContent = '--';
-        document.getElementById('dose-rate-note').textContent = 'Enter valid values';
+        document.getElementById('dose-rate-note').textContent = res.note;
         return;
       }
 
-      // Convert everything to consistent units (mcg)
-      let doseInMcgPerMin;
-
-      switch (doseUnit) {
-        case 'mcg/kg/min':
-          if (!patientWeight || patientWeight <= 0) {
-            document.getElementById('dose-rate-result').textContent = '--';
-            document.getElementById('dose-rate-note').textContent = 'Enter patient weight';
-            return;
-          }
-          doseInMcgPerMin = desiredDose * patientWeight;
-          break;
-        case 'mg/kg/min':
-          if (!patientWeight || patientWeight <= 0) {
-            document.getElementById('dose-rate-result').textContent = '--';
-            document.getElementById('dose-rate-note').textContent = 'Enter patient weight';
-            return;
-          }
-          doseInMcgPerMin = desiredDose * patientWeight * 1000;
-          break;
-        case 'mcg/min':
-          doseInMcgPerMin = desiredDose;
-          break;
-        case 'mg/min':
-          doseInMcgPerMin = desiredDose * 1000;
-          break;
-        case 'units/kg/hr':
-          if (!patientWeight || patientWeight <= 0) {
-            document.getElementById('dose-rate-result').textContent = '--';
-            document.getElementById('dose-rate-note').textContent = 'Enter patient weight';
-            return;
-          }
-          // For insulin and similar - convert to mcg/min equivalent
-          doseInMcgPerMin = (desiredDose * patientWeight) / 60;
-          break;
-        case 'units/hr':
-          doseInMcgPerMin = desiredDose / 60;
-          break;
-        default:
-          doseInMcgPerMin = desiredDose;
-      }
-
-      // Calculate concentration in mcg/mL
-      let concentrationMcgPerMl;
-
-      switch (medUnit) {
-        case 'mg':
-          concentrationMcgPerMl = (medAmount * 1000) / medVolume;
-          break;
-        case 'mcg':
-          concentrationMcgPerMl = medAmount / medVolume;
-          break;
-        case 'g':
-          concentrationMcgPerMl = (medAmount * 1000000) / medVolume;
-          break;
-        case 'units':
-          // For medications like insulin, heparin where units are used directly
-          concentrationMcgPerMl = medAmount / medVolume;
-          break;
-        default:
-          concentrationMcgPerMl = medAmount / medVolume;
-      }
-
-      // Calculate infusion rate (mL/hr)
-      // Formula: (dose in mcg/min * 60 min/hr) / concentration in mcg/mL
-      let infusionRate;
-
-      if (doseUnit === 'units/kg/hr' || doseUnit === 'units/hr') {
-        // For medications dosed in units/hr
-        infusionRate = desiredDose / (medAmount / medVolume);
-        if (doseUnit === 'units/kg/hr') {
-          infusionRate *= patientWeight;
-        }
-      } else {
-        infusionRate = (doseInMcgPerMin * 60) / concentrationMcgPerMl;
-      }
-
-      document.getElementById('dose-rate-result').textContent = `${infusionRate.toFixed(1)} mL/hr`;
-
-      let note = '';
-      if (infusionRate > 150) {
-        note = 'High flow rate - verify pump limits';
-      } else if (infusionRate < 1) {
-        note = 'Very low flow - use syringe pump';
-      } else if (infusionRate < 5) {
-        note = 'Low flow rate - consider syringe pump';
-      }
-
-      document.getElementById('dose-rate-note').textContent = note;
+      document.getElementById('dose-rate-result').textContent = `${res.infusionRate.toFixed(1)} mL/hr`;
+      document.getElementById('dose-rate-note').textContent = res.note;
     }
 
     // Duration Calculator
     function calculateDuration() {
       const totalVolume = parseFloat(document.getElementById('duration-volume').value);
       const infusionRate = parseFloat(document.getElementById('infusion-rate').value);
+      const res = computeDuration(totalVolume, infusionRate);
 
-      if (!totalVolume || totalVolume <= 0 || !infusionRate || infusionRate <= 0) {
+      if (!res.valid) {
         document.getElementById('duration-result').textContent = '--';
-        document.getElementById('duration-note').textContent = 'Enter valid values';
+        document.getElementById('duration-note').textContent = res.note;
         return;
       }
 
-      const totalHours = totalVolume / infusionRate;
-      const hours = Math.floor(totalHours);
-      const minutes = Math.round((totalHours - hours) * 60);
-
-      let durationText = '';
-      if (hours > 0) {
-        durationText += `${hours} hr`;
-        if (hours > 1) durationText += 's';
-      }
-      if (minutes > 0) {
-        if (hours > 0) durationText += ' ';
-        durationText += `${minutes} min`;
-      }
-
-      if (hours === 0 && minutes === 0) {
-        durationText = 'Less than 1 minute';
-      }
-
-      document.getElementById('duration-result').textContent = durationText;
-
-      let note = '';
-      if (totalHours > 24) {
-        const days = (totalHours / 24).toFixed(1);
-        note = `Approximately ${days} days`;
-      } else if (totalHours < 0.5) {
-        note = 'Short infusion - monitor closely';
-      }
-
-      document.getElementById('duration-note').textContent = note;
+      document.getElementById('duration-result').textContent = res.durationText;
+      document.getElementById('duration-note').textContent = res.note;
     }
 
     // Volume Calculator
@@ -1262,36 +1036,19 @@
       const infusionRate = parseFloat(document.getElementById('volume-rate').value);
       const volumeHours = parseFloat(document.getElementById('volume-hours').value) || 0;
       const volumeMinutes = parseFloat(document.getElementById('volume-minutes').value) || 0;
+      const res = computeVolume(infusionRate, volumeHours, volumeMinutes);
 
-      if (!infusionRate || infusionRate <= 0) {
+      if (!res.valid) {
         document.getElementById('volume-result').textContent = '--';
-        document.getElementById('volume-note').textContent = 'Enter valid rate';
+        document.getElementById('volume-note').textContent = res.note;
         return;
       }
 
-      const totalTimeHours = volumeHours + (volumeMinutes / 60);
-
-      if (totalTimeHours <= 0) {
-        document.getElementById('volume-result').textContent = '--';
-        document.getElementById('volume-note').textContent = 'Enter valid time';
-        return;
-      }
-
-      const totalVolume = infusionRate * totalTimeHours;
-
-      document.getElementById('volume-result').textContent = `${totalVolume.toFixed(1)} mL`;
-
-      let note = '';
-      if (totalVolume > 1000) {
-        note = 'Large volume - monitor fluid balance';
-      } else if (totalVolume < 10) {
-        note = 'Small volume - verify calculation';
-      }
-
-      document.getElementById('volume-note').textContent = note;
+      document.getElementById('volume-result').textContent = `${res.totalVolume.toFixed(1)} mL`;
+      document.getElementById('volume-note').textContent = res.note;
     }
 
-    // --- NEW: Dilution Helper Calculator ---
+    // Dilution Helper Calculator
     function calculateDilution() {
       const initialConcVal = parseFloat(document.getElementById('initial-conc').value);
       const initialConcUnit = document.getElementById('initial-conc-unit').value;
@@ -1303,81 +1060,39 @@
       const finalVolumeResultEl = document.getElementById('final-volume-result');
       const noteEl = document.getElementById('dilution-note');
 
-      // Helper to convert all concentrations to mg/mL
-      // Note: 1% (w/v) = 1 g / 100 mL = 1000 mg / 100 mL = 10 mg/mL
-      function convertToMgPerMl(value, unit) {
-        if (unit === '%') {
-          return value * 10;
-        }
-        return value; // Already in mg/mL
-      }
+      const res = computeDilution(initialConcVal, initialConcUnit, initialVolume, desiredConcVal, desiredConcUnit);
 
-      if (!initialConcVal || !initialVolume || !desiredConcVal) {
-        diluentResultEl.textContent = '--';
-        finalVolumeResultEl.textContent = '--';
-        noteEl.textContent = 'Enter all values';
-        return;
-      }
-
-      const c1 = convertToMgPerMl(initialConcVal, initialConcUnit); // Initial Conc in mg/mL
-      const v1 = initialVolume;                                   // Initial Volume in mL
-      const c2 = convertToMgPerMl(desiredConcVal, desiredConcUnit); // Desired Conc in mg/mL
-
-      if (c1 <= 0 || v1 <= 0 || c2 <= 0) {
-        diluentResultEl.textContent = '--';
-        finalVolumeResultEl.textContent = '--';
-        noteEl.textContent = 'Values must be greater than zero';
-        return;
-      }
-
-      // Critical validation: Cannot dilute to a *higher* concentration
-      if (c2 > c1) {
+      if (res.status === 'error') {
         diluentResultEl.textContent = 'Error';
         finalVolumeResultEl.textContent = 'Error';
-        noteEl.textContent = 'Desired concentration must be less than initial concentration.';
+        noteEl.textContent = res.note;
         return;
       }
-
-      if (c2 === c1) {
+      if (res.status === 'empty' || res.status === 'invalid') {
+        diluentResultEl.textContent = '--';
+        finalVolumeResultEl.textContent = '--';
+        noteEl.textContent = res.note;
+        return;
+      }
+      if (res.status === 'equal') {
         diluentResultEl.textContent = '0 mL';
-        finalVolumeResultEl.textContent = `${v1.toFixed(1)} mL`;
-        noteEl.textContent = 'No dilution needed; concentrations are equal.';
+        finalVolumeResultEl.textContent = `${res.finalVolume.toFixed(1)} mL`;
+        noteEl.textContent = res.note;
         return;
       }
 
-      // Formula: C1 * V1 = C2 * V2
-      // Solve for V2: V2 = (C1 * V1) / C2
-      const v2 = (c1 * v1) / c2; // Final Volume
-
-      // Diluent to add = Final Volume - Initial Volume
-      const diluentToAdd = v2 - v1;
-
-      diluentResultEl.textContent = `${diluentToAdd.toFixed(1)} mL`;
-      finalVolumeResultEl.textContent = `${v2.toFixed(1)} mL`;
-      noteEl.textContent = `Add ${diluentToAdd.toFixed(1)} mL of diluent to your ${v1} mL solution.`;
+      diluentResultEl.textContent = `${res.diluentToAdd.toFixed(1)} mL`;
+      finalVolumeResultEl.textContent = `${res.finalVolume.toFixed(1)} mL`;
+      noteEl.textContent = res.note;
     }
-    // --- END NEW ---
 
-    // --- Merged Initialization ---
+    registerServiceWorker();
+
+    // Initialization
     window.onload = function () {
-      // Dark mode logic (from Mod.html)
-      const savedDarkMode = localStorage.getItem('darkMode') === 'true';
-      if (savedDarkMode) {
-        document.body.classList.add('dark-mode');
-      }
-      updateDarkModeButton();
+      initDarkMode();
+      initFontSize();
 
-      // Font size logic (from Mod.html)
-      const savedFontSizeIndex = localStorage.getItem('fontSizeIndex');
-      if (savedFontSizeIndex !== null) {
-        currentFontSizeIndex = parseInt(savedFontSizeIndex, 10);
-        if (isNaN(currentFontSizeIndex) || currentFontSizeIndex < 0 || currentFontSizeIndex >= FONT_SIZE_STEPS_PX.length) {
-          currentFontSizeIndex = 2; // Reset if invalid
-        }
-      }
-      applyFontSize(); // Apply loaded or default font size
-
-      // Original Inf.html logic
       document.getElementById('drop-factor').addEventListener('change', function () {
         const customInput = document.getElementById('custom-drop-factor');
         if (this.value === 'custom') {
@@ -1389,12 +1104,11 @@
         }
       });
 
-      // Set up initial calculations
       calculateRate();
       calculateDoseRate();
       calculateDuration();
       calculateVolume();
-      calculateDilution(); // <-- ADDED THIS LINE
+      calculateDilution();
     };
   </script>
 </body>

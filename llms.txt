@@ -1,0 +1,48 @@
+# PediCalc — Pediatric Anesthesia Calculator
+
+> PediCalc (v3.0, Last Updated: Dec 2026) is a free, offline-capable Progressive Web App and clinical reference calculator built by Dr. Kiranraj for anesthesiologists, pediatricians, intensivists, and emergency physicians.
+> Clinical Notice: Strictly for reference and estimation purposes. Always independently verify calculations against institutional protocols and current guidelines.
+
+## Primary Pages & Calculators
+
+- [Pediatric Anesthesia Calculator (Main App)](https://pedicalc.pages.dev/): Weight- and age-based pediatric drug doses, AHA PALS emergency algorithms, airway equipment sizing (ETT, LMA, laryngoscope blades), perioperative fluids (4-2-1 maintenance, ASA/custom NPO deficit, MABL), vital signs, local anesthetic toxicity meter, 20% Intralipid rescue (LAST), continuous infusions, and surgical antibiotic prophylaxis.
+- [IV Infusion Rate, Dose Rate & Dilution Calculator](https://pedicalc.pages.dev/calc.html): Flow rate (mL/hr & gtts/min), weight-based syringe pump dose rate (mcg/kg/min, mg/kg/hr), infusion duration, remaining volume, and serial dilution helper.
+- [Pediatric Caudal (Armitage) & MLAD Calculator](https://pedicalc.pages.dev/mlad.html): Armitage formula caudal block dosing and Minimum Local Anesthetic Dose (MLAD) calculations for ropivacaine, bupivacaine, and lidocaine with real-time maximum safe dose checks.
+- [XML Sitemap](https://pedicalc.pages.dev/sitemap.xml): Canonical indexable URLs for PediCalc.
+
+## Clinical Formulas & Reference Limits
+
+### Airway Equipment Sizing
+- **Uncuffed ETT (Cole's Formula):** `(Age in years / 4) + 4.0` mm ID
+- **Cuffed ETT (Microcuff):** `(Age in years / 4) + 3.5` mm ID
+- **Oral ETT Depth:** `(Age in years / 2) + 12` cm (for children >= 1 year; neonatal weight-based NRP depth guide for < 1 year)
+- **Supraglottic Airway (LMA/i-gel):** Weight-banded sizing (`<5 kg: 1.0`, `5-10 kg: 1.5`, `10-20 kg: 2.0`, `20-30 kg: 2.5`, `30-50 kg: 3.0`)
+
+### Fluids, NPO Deficit & Blood Loss
+- **Holliday-Segar 4-2-1 Maintenance Rule:** `4 mL/kg/hr` for first 10 kg + `2 mL/kg/hr` for next 10 kg + `1 mL/kg/hr` for each kg above 20 kg
+- **NPO Fluid Deficit:** `Hourly Maintenance Rate × Fasting Hours` (supports ASA clear liquid/milk/solid intervals or custom NPO hours; replaced 50% in 1st hour, 25% in 2nd hour, 25% in 3rd hour)
+- **Maximum Allowable Blood Loss (MABL):** `Estimated Blood Volume (EBV) × (Initial Hct - Target Hct) / Initial Hct`
+
+### PALS Emergency Dosing Highlights
+- **Epinephrine (Cardiac Arrest):** `10 mcg/kg` (`0.01 mg/kg`, `0.1 mL/kg` of 1:10,000; max `1 mg` single dose)
+- **Atropine (Bradycardia):** `0.02 mg/kg` (`20 mcg/kg`; minimum single dose `0.1 mg`, max `0.6 mg`)
+- **Adenosine (SVT):** 1st dose `0.1 mg/kg` (max `6 mg`); 2nd dose `0.2 mg/kg` (max `12 mg`)
+- **Defibrillation:** `2 J/kg` initial, `4 J/kg` subsequent shocks
+
+### Local Anesthetic Max Single Doses & LAST Rescue
+- **Lidocaine (Plain):** `4.5 mg/kg`
+- **Lidocaine with Epinephrine (1:200,000):** `7.0 mg/kg`
+- **Bupivacaine (Plain):** `2.0 mg/kg`
+- **Bupivacaine with Epinephrine (1:200,000):** `3.0 mg/kg`
+- **Levobupivacaine:** `2.0 mg/kg`
+- **Ropivacaine:** `3.0 mg/kg`
+- **20% Intralipid Rescue (LAST):** Initial bolus `1.5 mL/kg` IV over 1 minute, followed by `0.25 mL/kg/min` infusion.
+- **Armitage Caudal Volumes:** Lumbosacral `0.5 mL/kg`, Thoracolumbar `1.0 mL/kg`, Mid-thoracic `1.25 mL/kg`.
+
+## Authoritative Clinical References
+- [AHA PALS Guidelines (Circulation)](https://www.ahajournals.org/doi/10.1161/CIR.0000000000000901)
+- [ASRA Guidelines & LAST Rescue (LipidRescue)](https://www.lipidrescue.org/)
+- [StatPearls NBK532305: Holliday-Segar Maintenance Fluid Therapy](https://www.ncbi.nlm.nih.gov/books/NBK532305/)
+- [StatPearls NBK572106: Pediatric Regional Anesthesia](https://www.ncbi.nlm.nih.gov/books/NBK572106/)
+- [StatPearls NBK572090: Local Anesthetics in Children](https://www.ncbi.nlm.nih.gov/books/NBK572090/)
+- [NYSORA Pediatric Regional Anesthesia Review](https://www.nysora.com/pediatric-regional-anesthesia-review/pediatric-regional-anesthesia-review/)
